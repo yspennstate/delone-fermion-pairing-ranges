@@ -1,0 +1,1052 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem,booktabs,array,longtable,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,filecolor=black]{hyperref}
+\usepackage[capitalise,nameinlink,noabbrev]{cleveref}
+\hypersetup{pdftitle={Ranges of the pairings for N fermions on a Delone set},pdfauthor={Yitzchak Shmalo}}
+\graphicspath{{figs/}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\GG}{\mathcal{G}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\AAA}{\mathcal{A}}
+\newcommand{\rg}{\mathsf{r}}
+\newcommand{\so}{\mathsf{s}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\Dens}{\operatorname{Dens}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\RS}{\operatorname{RS}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\dpar}{\mathrm{d}_{\parallel}}
+\newcommand{\cH}{\check{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mk}[1]{\phantomsection\label{#1}}
+
+\begin{document}
+
+\title[Pairing ranges for fermions on Delone sets]{Ranges of the pairings for $N$ fermions on a Delone set}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG
+Research Partnership).}
+\subjclass[2020]{Primary 46L80; Secondary 46L55, 46L87, 52C23, 82B10}
+\keywords{Delone set, groupoid $C^*$-algebra, cyclic cocycle, Ruelle--Sullivan current, gap labelling, fermions}
+\pagestyle{plain}
+
+\begin{abstract}
+Prodan names as a goal the determination of the ranges of the cyclic cocycle pairings on the bi-equivariant groupoid
+$C^*$-algebra of $N$ fermions on a Delone set $\LL_0\subset\RR^d$. We show that this algebra is a full corner of the $N$-body groupoid
+algebra, so that it is Morita equivalent to the one-particle algebra, and that the pairing of degree $k$ for $N$
+fermions is $N^k$ times the one-particle pairing. For density one, known duality results
+then express the range through the Ruelle--Sullivan current and the Chern characters of the $K$-theory of the hull. In codegree $d-k$ at most two it is $N^k$ times the Ruelle--Sullivan image
+of the integer \v{C}ech cohomology of the hull, and the same holds in codegree three when $d\le5$ and the point set
+has finite local complexity. This covers all the cocycles when $d\le2$, and when $d=3$ for point sets of finite local
+complexity.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\phantomsection\label{def:setup}Let $\LL_0\subset\RR^d$ be a Delone set. Mesland and Prodan~\cite{MP} attach to $N$ fermions moving on
+the point sets of the hull of $\LL_0$ an \'etale groupoid $\GG_N$, a blow-up of the one-particle groupoid $\GG_1$,
+and inside its reduced $C^*$-algebra $A_N$ the subalgebra $C^*_{r,S_N}(\GG_N)$ cut out by the antisymmetry of
+fermions under the symmetric group $S_N$. Numerical invariants of a phase are the pairings of the $K$-theory of this
+algebra with the cyclic cocycles $\Sigma^N_J$, $J\subset\{1,\dots,d\}$, built from the derivations which measure the
+motion of the centre of mass~\cite[Section~3]{Pr}. Prodan~\cite[Section~5.5]{Pr} names the determination of the range
+of these pairings as a goal, to be reached by new tools for the $K$-theory of the bi-equivariant algebra.
+
+\subsection*{What is known}
+Several cases of the range problem are settled or bounded for one particle. For the lattice $\ZZ^d$, with a magnetic
+field, Prodan and Schulz-Baldes~\cite[Theorem~5.7.1]{PSB} computed all ranges. For a general Delone set,
+Kellendonk~\cite[Theorem~5.4]{Ke} showed that the ranges contain the determinants formed from topological
+eigenvalues. For the trace, that is for $J=\emptyset$, and $d\le3$, Akkermans, Don, Rosenberg and
+Schochet~\cite[Section~9 and Corollary~9.5]{ADRS} showed, for point sets of finite local complexity with finitely
+many orientations, that the range is the Ruelle--Sullivan image of the integer cohomology of the hull; in higher
+dimensions their argument gives this up to a factorial~\cite[Remark~9.6]{ADRS}. Gap labelling in all dimensions was
+claimed earlier in~\cite{BBG,BOO,KaPu}. As pointed out in~\cite[Section~9]{ADRS}, those proofs use that the part of
+the Chern character in top degree takes values in integer cohomology, which is not known in dimension four and
+higher~\cite[Remark~9.6]{ADRS}; in dimension four the Chern character of a tiling space need not be an integral
+isomorphism~\cite{LRT}. Kellendonk
+and Putnam noted that on $C(\Omega)$ the Ruelle--Sullivan map, with rational coefficients, is what a construction of
+Connes~\cite{Co80} gives, and that its components may also be related to pairings on the crossed
+product~\cite[Remark~10]{KP}. For one particle, an ergodic measure and the pairing of top degree $|J|=d$, local index
+formulas express the pairing as a Fredholm index, which makes it an integer: Bourne and
+Prodan~\cite[Theorems~6.2 and~6.3]{BP} treat general Delone sets in even and odd dimension (the constant printed
+in~\cite[Theorem~6.3]{BP} is twice that of \eqref{eq:Lambda} in modulus), and Prodan~\cite[Theorem~5.17]{Pr} treats even
+dimension when the hull and its measure are invariant under inversion. For $N$ particles, Mesland and Prodan proved that $A_N$ is Morita equivalent to
+$A_1$~\cite[Corollary~6.51]{MP}, and that the bi-equivariant algebra is Morita equivalent to $A_1$ for perturbations of
+$\ZZ^d$~\cite[Corollary~7.13]{MP}; they expected that this fails in general~\cite[Remark~1.6]{MP}.
+
+\subsection*{Results}
+The first statement reduces the problem to one particle. It uses only that the points lie in $\RR^d$.
+
+\begin{theorem}\label{thm:red}
+Let $\LL_0\subset\RR^d$ be a Delone set and $N\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The algebra $C^*_{r,S_N}(\GG_N)$ is a full corner of $A_N$. Hence it is Morita equivalent to $A_1$.
+\item There is an isomorphism $\Theta\colon K_*(A_1)\to K_*(C^*_{r,S_N}(\GG_N))$ such that
+$\Sigma^N_J\circ\Theta=N^{|J|}\,\Sigma^1_J$ on $K_{|J|}(A_1)$, for every invariant probability measure on the
+transversal and every $J$. In particular $\Ran\Sigma^N_J=N^{|J|}\Ran\Sigma^1_J$.
+\end{enumerate}
+\end{theorem}
+
+In words, antisymmetry neither creates nor destroys classes, and the only trace of $N$ in the pairings is the factor
+$N^{|J|}$.
+
+\phantomsection\label{def:km}For the second statement let $\Omega$ be the hull of $\LL_0$ and $\mu$ a translation invariant probability
+measure on $\Omega$, and write $k=|J|$ and $m=d-k$. We call $m$ the codegree of $\Sigma^N_J$. For a class
+$a$ in the \v{C}ech cohomology $\cH^m(\Omega;\ZZ)$ let $\RS_J(a)$ be the integral against $\mu$ of the value of the
+leafwise $m$-form representing $a$ on the coordinate directions which are \emph{not} in $J$; the precise definition is
+in \cref{sec:duality}.
+
+\begin{theorem}\label{thm:range}
+Suppose that $\mu$ has density one, that is, one point per unit volume on average, that the trace is the one defined
+by $\mu$, and that the constants of the cocycles are those of~\cite[(5.10)]{PSB}, see \eqref{eq:Lambda}. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $J$, $\Ran\Sigma^N_J=N^{k}\,\RS_J\bigl(\ch_m K_m(C(\Omega))\bigr)$, where
+$\ch_m$ is the part of degree $m$ of the Chern character and $K_m=K_{m\bmod2}$.
+\item If $m\le2$, then $\Ran\Sigma^N_J=N^{k}\,\RS_J\bigl(\cH^m(\Omega;\ZZ)\bigr)$.
+\item If $m=3$, then $\Ran\Sigma^N_J\subset N^{k}\,\RS_J\bigl(\cH^3(\Omega;\ZZ)\bigr)$, with equality if $\LL_0$ has
+finite local complexity and $d\le5$.
+\end{enumerate}
+\end{theorem}
+
+Density one is the normalisation of~\cite[(2.26)]{Pr}; see \cref{rem:density} for other densities. The theorem gives all
+the ranges when $d\le2$, and when $d=3$ for point sets of finite local complexity; for every $d$ it gives those with
+$k\ge d-2$. For instance, when $J$ consists of all the directions, $\Ran\Sigma^N_J=N^d\ZZ$. So every integer is attained
+by the one-particle pairing of top degree, which the index formulas recalled above do not assert. \Cref{fig:cover} shows
+the cases.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\textwidth]{cover.pdf}
+\caption{What \cref{thm:range} says about $\Ran\Sigma^N_J$ according to the dimension $d$ and the degree $|J|$. The
+number in a square is the codegree $d-|J|$.}\label{fig:cover}
+\end{figure}
+
+\subsection*{The idea}
+An exchange of particles cannot return a configuration of points of $\RR^d$ to a translate of itself, because the new
+origin would be a point $x$ with $Nx=0$. So antisymmetrisation is averaging over a free action, and it loses no
+$K$-theory. The derivations of~\cite{Pr} follow $N$ times the centre of mass, which differs from $N$ times the
+displacement of one particle by a coboundary; each of the $k$ derivatives therefore contributes a factor $N$.
+For the ranges, replace each point of $\omega\in\Omega$ by a small bump. This puts $\ell^2(\omega)$ inside
+$L^2(\RR^d)$ and the one-particle algebra inside $C(\Omega)\rtimes\RR^d$ as a corner. There the Connes--Thom
+isomorphism trades a cocycle with derivatives in the $k$ directions of $J$ for a cocycle on $C(\Omega)$ with
+derivatives in the other $m$ directions. The latter integrates a Chern form of degree $m$, and what remains is to
+decide which integer classes of degree $m$ are Chern classes.
+
+\subsection*{Relation to earlier work}
+For one particle, part~(a) follows from Kellendonk's duality~\cite[Theorem~5.2]{Ke}, which rests on Schulz-Baldes and
+Stoiber~\cite[Theorems~4.5.2 and~4.5.3]{SBS}, together with the observation of Kellendonk and
+Putnam~\cite[Remark~10]{KP} that on $C(\Omega)$ a construction of Connes~\cite{Co80} gives the Ruelle--Sullivan map.
+Parts~(b) and~(c) then add the integrality of the Chern character in low degree. We regard the one-particle formula as
+a short consequence of these published results. What has to be checked is that the cocycles of~\cite{Pr} on the
+transversal agree with those on the crossed product, constants included, which we do in \cref{sec:crossed,sec:duality}.
+We have not found the formula of \cref{thm:range} for $N>1$ stated in the literature.
+
+\Cref{sec:setting} fixes the objects. \Cref{sec:free} proves \cref{thm:red}. \Cref{sec:crossed} realises the
+one-particle algebra as a corner of the crossed product of the hull, \cref{sec:duality} applies duality and computes
+the Chern--Weil constants, and \cref{sec:integral} proves \cref{thm:range}. \Cref{sec:examples} treats lattices, the
+Fibonacci chain and other densities, and \cref{sec:open} lists open problems. A table of notation is at the end.
+
+\section{The setting}\label{sec:setting}
+
+We follow~\cite[Sections~2 and~3]{Pr}, see also~\cite[Section~6]{MP}.
+
+\subsection{Point sets}
+\phantomsection\label{def:delone}A set $\LL_0\subset\RR^d$ is a Delone set if there are $r>0$ and $R>0$ such that distinct points of
+$\LL_0$ are at distance at least $r$ and every closed ball of radius $R$ meets $\LL_0$. \phantomsection\label{def:std}We write $d$ for
+the dimension, $\eps_1,\dots,\eps_d$ for the standard basis of $\RR^d$, and $J\subset\{1,\dots,d\}$ for a set of
+directions, with complement $J^c$. \phantomsection\label{def:hull}The hull $\Omega$ is the closure of the set of translates
+$\LL_0-x$, $x\in\RR^d$, in the Fell topology, in which two point sets are close when they agree on a large ball up to
+a small displacement. It is compact, $\RR^d$ acts on it by $\omega\mapsto\omega-x$, and every $\omega\in\Omega$ is a
+Delone set with the same $r$ and $R$. The transversal is $\Xi=\{\omega\in\Omega:0\in\omega\}$, also compact. It meets
+every orbit. \phantomsection\label{def:flc}The set $\LL_0$ has finite local complexity if for each $t>0$ only finitely many different sets
+$(\LL_0-p)\cap\{|x|\le t\}$, $p\in\LL_0$, occur.
+
+\phantomsection\label{def:measure}Let $\mu$ be an invariant probability measure on $\Omega$. There is a unique finite measure $\nu$ on
+$\Xi$ such that
+\begin{equation}\label{eq:palm}
+ \int_\Omega\sum_{p\in\omega}F(\omega-p,p)\,d\mu(\omega)=\int_{\RR^d}\int_\Xi F(\xi,x)\,d\nu(\xi)\,dx
+\end{equation}
+for all Borel functions $F\ge0$ on $\Xi\times\RR^d$. Its mass $\Dens=\nu(\Xi)$ is the mean number of points per unit
+volume, and $\PP=\nu/\Dens$ is a probability measure on $\Xi$, invariant for the groupoid below.
+
+\subsection{Groupoids}
+\phantomsection\label{def:G}The one-particle groupoid $\GG=\GG_1$ has unit space $\Xi$. An arrow $g=(\xi,p)$ consists of a unit
+$\xi\in\Xi$, its source $\so(g)$, and a point $p\in\xi$; its range $\rg(g)$ is $\xi-p$. \phantomsection\label{def:b}The displacement
+$b(g)=p$ adds under composition. The groupoid is \'etale, and we put $A_1=C^*_r(\GG)$, which is unital. We write
+$C_c$ for compactly supported continuous functions.
+
+\phantomsection\label{def:XiN}Let $\Xi_N$ be the space of pairs $(\xi,x)$ with $\xi\in\Xi$ and $x=(x_1,\dots,x_N)$ an ordered tuple of
+distinct points of $\xi$ with $x_1=0$, and let $q\colon\Xi_N\to\Xi$, $q(\xi,x)=\xi$. This map is a surjective local
+homeomorphism, and the $N$-body groupoid $\GG_N$ is the blow-up of $\GG$ through $q$~\cite[Proposition~2.32]{Pr},
+\cite[Section~6]{MP}: its unit space is $\Xi_N$ and its arrows are the triples $(z,g,w)$ with $z,w\in\Xi_N$,
+$g\in\GG$, $q(w)=\so(g)$ and $q(z)=\rg(g)$. We put $A_N=C^*_r(\GG_N)$. \Cref{fig:delone} shows a point set and the
+finer set formed by the centres of mass of nearby pairs, on which two particles are seen from outside.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{delone.pdf}
+\caption{Left: a Delone set; balls of radius $r/2$ about distinct points do not overlap, which is used in
+\cref{sec:crossed}. Right: the centres of mass of nearby pairs, together with the points (circles). They form a much
+finer set than the point set itself~\cite[Section~5.5]{Pr}.}\label{fig:delone}
+\end{figure}
+
+\phantomsection\label{def:sigmapi}For $\pi\in S_N$ let $\sigma_\pi\colon\Xi_N\to\Xi_N$ reorder the points by $\pi^{-1}$ and move the
+new first point to the origin:
+\begin{equation}\label{eq:sigma}
+ \sigma_\pi(\xi,x)=\bigl(\xi-x_{\pi^{-1}(1)},\,(0,x_{\pi^{-1}(2)}-x_{\pi^{-1}(1)},\dots,
+ x_{\pi^{-1}(N)}-x_{\pi^{-1}(1)})\bigr),
+\end{equation}
+see \cref{fig:swap}. \phantomsection\label{def:U}Then $\pi\mapsto\sigma_\pi$ is a left action. The arrows from $w=(\xi,x)$ to
+$\sigma_\pi w$ with displacement $x_{\pi^{-1}(1)}$ form an open and closed bisection $U_\pi$ of $\GG_N$, and these
+bisections are the $2$-action of $S_N$ on $\GG_N$ of~\cite[Proposition~3.4]{Pr}, \cite[Proposition~6.42]{MP}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.82,>={Stealth}]
+\begin{scope}
+ \foreach \p in {(0,0),(2,0.3),(0.7,1.5),(2.8,1.6),(1.6,2.4),(3.1,0.2),(-0.6,1.0)} \draw \p circle (2pt);
+ \fill (0,0) circle (3pt) node[below] {$x_1=0$};
+ \fill (2,0.3) circle (3pt) node[below] {$x_2$};
+ \fill (0.7,1.5) circle (3pt) node[above] {$x_3$};
+ \node at (1.2,-1.1) {$w=(\xi,x)$};
+\end{scope}
+\draw[->,thick] (3.9,0.9) -- node[above] {$\sigma_\pi$} node[below] {$\pi=(1\,2)$} (5.9,0.9);
+\begin{scope}[xshift=9cm]
+ \foreach \p in {(-2,-0.3),(0,0),(-1.3,1.2),(0.8,1.3),(-0.4,2.1),(1.1,-0.1),(-2.6,0.7)} \draw \p circle (2pt);
+ \fill (0,0) circle (3pt) node[below] {$0$ (first)};
+ \fill (-2,-0.3) circle (3pt) node[below] {$-x_2$};
+ \fill (-1.3,1.2) circle (3pt) node[above] {$x_3-x_2$};
+ \node at (-0.7,-1.1) {$\sigma_\pi w$, in the set $\xi-x_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Exchanging the first two particles. The point set is translated so that the new first particle is at the
+origin. The occupied points are black.}\label{fig:swap}
+\end{figure}
+
+\phantomsection\label{def:chi}Let $\chi$ be a character of $S_N$, the sign for fermions. A function $f\in C_c(\GG_N)$ is
+bi-equivariant if $f(\pi_1\cdot\gamma\cdot\pi_2)=\chi(\pi_1)f(\gamma)\chi(\pi_2)$ for all arrows $\gamma$ of $\GG_N$
+and $\pi_1,\pi_2\in S_N$, the dots denoting the actions given by the $2$-action~\cite[(3.15)]{Pr}. The algebra
+$C^*_{r,S_N}(\GG_N)$ is the closure in $A_N$ of the bi-equivariant functions~\cite[Definition~3.9]{Pr},
+\cite[Definition~6.44]{MP}.
+
+\subsection{Cocycles}
+\phantomsection\label{def:alpha}The derivations of~\cite[(3.21)]{Pr} generate the action of $\RR^d$ on $A_N$ given by
+$\alpha_tf=e^{it\cdot c}f$, where $c$ is $N$ times the difference of the centres of mass of the two tuples of an
+arrow. In triple notation, with $S(w)\in\RR^d$ the sum of the points of $w$,
+\begin{equation}\label{eq:c}
+ c(z,g,w)=N\,b(g)+S(z)-S(w).
+\end{equation}
+\phantomsection\label{def:partial}We write $\partial_jf=i\,c_jf$. For one particle $\partial_ja=i\,b_ja$. \phantomsection\label{def:T}The trace and the
+cocycles are~\cite[(3.22) and~(3.25)]{Pr}
+\begin{equation}\label{eq:T}
+ T_N(f)=\int_\Xi\sum_{z\in q^{-1}(\xi)}f(z,\mathrm{id},z)\,d\PP(\xi),
+\end{equation}
+\phantomsection\label{def:Sigma}
+\begin{equation}\label{eq:Sigma}
+ \Sigma^N_J(f_0,\dots,f_k)=\Lambda_k\sum_\lambda\sgn(\lambda)\,
+ T_N\bigl(f_0\,\partial_{\lambda_1}f_1\cdots\partial_{\lambda_k}f_k\bigr),
+\end{equation}
+where $k=|J|$, $\lambda=(\lambda_1,\dots,\lambda_k)$ runs over the orderings of $J$ and $\sgn\lambda$ is its sign
+relative to the increasing one. \phantomsection\label{def:Lambda}For even $k$ the constant $\Lambda_k$ is $(2\pi i)^{k/2}/(k/2)!$.
+For odd $k$ it is not fixed in~\cite{Pr}, and the ranges depend on it; we take that of~\cite[(5.10)]{PSB}:
+\begin{equation}\label{eq:Lambda}
+ \Lambda_k=\frac{(2\pi i)^{k/2}}{(k/2)!}\quad(k\text{ even}),\qquad
+ \Lambda_k=\frac{i\,(i\pi)^{(k-1)/2}}{k!!}\quad(k\text{ odd}).
+\end{equation}
+\phantomsection\label{def:pairing}The cocycle pairs with a projection $e$ in matrices over a smooth subalgebra by
+$\Sigma(e,\dots,e)$ when $k$ is even, and with a unitary $W$ by $\Sigma(W^*-1,W-1,\dots,W^*-1,W-1)$ when $k$ is odd,
+the trace including the matrix trace. We write $\Ran\Sigma^N_J$ for the set of values on
+$K_k(C^*_{r,S_N}(\GG_N))$, where $K_k$ means $K_0$ or $K_1$ according to the parity of $k$. It is a subgroup of
+$\CC$, so signs in the conventions do not affect it.
+
+\section{Reduction to one particle}\label{sec:free}
+
+\subsection{Finite groups acting freely}
+We state the corner lemma with coefficients, which costs nothing and covers the situation of~\cite{Pr2}.
+\phantomsection\label{def:general}Let $\HH$ be a second countable locally compact Hausdorff \'etale groupoid with unit space $X$, and
+$\Gamma$ a finite group with a $2$-action on $\HH$, that is a homomorphism $\gamma\mapsto U_\gamma$ into the group of
+bisections. Let $D$ be a separable $C^*$-algebra with a unitary representation $\gamma\mapsto\varrho_\gamma$ of
+$\Gamma$ in its multiplier algebra. Bi-equivariance of $f\in C_c(\HH,D)$ means
+$f(\gamma_1\cdot\eta\cdot\gamma_2)=\varrho_{\gamma_1}f(\eta)\varrho_{\gamma_2}$, and $C^*_{r,\Gamma}(\HH,D)$ is the
+closure of these functions in $C^*_r(\HH)\otimes D$~\cite[Definition~3.8]{Pr}. Write $\sigma_\gamma=\rg\circ U_\gamma$,
+a homeomorphism of $X$.
+
+\begin{proposition}\label{prop:free}
+Suppose that $\Gamma$ acts freely on $X$ by $\gamma\mapsto\sigma_\gamma$. \phantomsection\label{def:u}Let $u_\gamma$ be the unitary
+multiplier of $C^*_r(\HH)$ given by $U_\gamma$ and put
+\begin{equation}\label{eq:varpi}
+ \varpi=\frac1{|\Gamma|}\sum_{\gamma\in\Gamma}u_\gamma\otimes\varrho_\gamma .
+\end{equation}
+Then $\varpi$ is a projection, $C^*_{r,\Gamma}(\HH,D)=\varpi\,(C^*_r(\HH)\otimes D)\,\varpi$, and this corner is full.
+\end{proposition}
+
+\begin{proof}
+The map $\gamma\mapsto u_\gamma\otimes\varrho_\gamma$ is a unitary representation, so $\varpi$ is a projection and
+$(u_\gamma\otimes\varrho_\gamma)\varpi=\varpi=\varpi(u_\gamma\otimes\varrho_\gamma)$. For $f\in C_c(\HH,D)$ one has
+$((u_\gamma\otimes1)f)(\eta)=f(\gamma^{-1}\cdot\eta)$ and $(f(u_\gamma\otimes1))(\eta)=f(\eta\cdot\gamma^{-1})$.
+Hence $f$ is bi-equivariant exactly when $(u_\gamma\otimes\varrho_\gamma)f=f=f(u_\gamma\otimes\varrho_\gamma)$ for
+all $\gamma$, that is when $f=\varpi f\varpi$. So the bi-equivariant functions are $\varpi\,C_c(\HH,D)\,\varpi$, and
+their closure is the corner.
+
+\phantomsection\label{def:ida}Let $\mathfrak a$ be the closed linear span of $C\varpi C$, where $C=C^*_r(\HH)\otimes D$. Since $\Gamma$ is finite,
+$X$ is Hausdorff and the action is free, every unit has a neighbourhood $O$ with $O\cap\sigma_\gamma O=\emptyset$ for
+$\gamma\ne1$. Take $h\in C_c(O)$ with $h\ge0$ and $a_1,a_2\in D$. For $\gamma\ne1$ we have
+$h\,u_\gamma h=h\,(h\circ\sigma_\gamma^{-1})\,u_\gamma=0$, and therefore
+\[
+ (h\otimes a_1)\,\varpi\,(h\otimes a_2)=\frac1{|\Gamma|}\,h^2\otimes a_1a_2 .
+\]
+The left side lies in $\mathfrak a$. Products $a_1a_2$ span a dense subspace of $D$, so by a partition of unity
+$\mathfrak a$ contains $C_c(X)\otimes a$ for every $a\in D$, and hence an approximate unit of $C$.
+\end{proof}
+
+By the theorem of Brown, Green and Rieffel~\cite{BGR} the corner is then Morita equivalent to $C^*_r(\HH)\otimes D$,
+and its inclusion induces an isomorphism in $K$-theory.
+
+\begin{lemma}\label{lem:free}
+The action $\pi\mapsto\sigma_\pi$ of $S_N$ on $\Xi_N$ is free.
+\end{lemma}
+
+\begin{proof}
+Suppose $\sigma_\pi(\xi,x)=(\xi,x)$. By \eqref{eq:sigma}, $x_{\pi^{-1}(i)}-x_{\pi^{-1}(1)}=x_i$ for all $i$. Summing
+over $i$ gives $Nx_{\pi^{-1}(1)}=0$, so $x_{\pi^{-1}(1)}=0$ because $\RR^d$ has no torsion. Then
+$x_{\pi^{-1}(i)}=x_i$ for all $i$, and as the points are distinct, $\pi$ is the identity.
+\end{proof}
+
+Periodic point sets are included, since the lemma concerns points of $\RR^d$ and not their classes modulo periods.
+
+\begin{proof}[Proof of \cref{thm:red}\textup{(a)}]
+Apply \cref{prop:free} with $\HH=\GG_N$, $\Gamma=S_N$, $D=\CC$, $\varrho=\chi$ and the $2$-action $\pi\mapsto U_\pi$;
+freeness is \cref{lem:free}. With $\varpi=\frac1{N!}\sum_\pi\chi(\pi)u_\pi$ this gives
+$C^*_{r,S_N}(\GG_N)=\varpi A_N\varpi$, a full corner, and $A_N$ is Morita equivalent to
+$A_1$~\cite[Corollary~6.51]{MP}.
+\end{proof}
+
+\begin{example}\label{ex:chain}
+The statement fails for translations with torsion. Take the periodic chain $\ZZ/2$ with translation group $\ZZ/2$,
+and $N=2$. Then $\Xi$ is a point, $\GG$ is the group $\ZZ/2$ and $A_1\cong\CC^2$. For $N=2$ the set $\Xi_N$ has the single
+element $(0,1)$, so $A_2\cong\CC^2$ too. The exchange sends $(0,1)$ to $(1,0)$, which after translating by $1$ is
+$(0,1)$ again (\cref{fig:chain}). Hence $\sigma_\pi$ fixes the only unit, $u_\pi$ is the nontrivial element of the
+group, and $\varpi A_2\varpi\cong\CC$ for either character. So $K_0$ of the bi-equivariant algebra is $\ZZ$, while
+$K_0(A_1)\cong\ZZ^2$. Numerical approximants on finite tori are of this kind, and freeness has to be checked for them.
+The proof of \cref{lem:free} shows that it holds on $(\ZZ/\ell)^d$ when $\ell$ is prime to $N$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8,>={Stealth}]
+\foreach \shift/\lab/\a/\b in {0/{$(x_1,x_2)=(0,1)$}/1/2, 5.2/{exchange: $(1,0)$}/2/1, 10.4/{translate by $1$:
+$(0,1)$}/1/2}{
+ \begin{scope}[xshift=\shift cm]
+  \draw (0,0) circle (1);
+  \fill (180:1) circle (3pt) node[left] {\a};
+  \fill (0:1) circle (3pt) node[right] {\b};
+  \node at (180:0.55) {$0$};
+  \node at (0:0.55) {$1$};
+  \node at (0,-1.55) {\lab};
+ \end{scope}}
+\draw[->,thick] (1.7,0.35) -- (3.5,0.35);
+\draw[->,thick] (6.9,0.35) -- (8.7,0.35);
+\end{tikzpicture}
+\caption{Two particles on a chain of two sites. The outer numbers are particle labels. The first and last
+configurations coincide, so the exchange has a fixed point.}\label{fig:chain}
+\end{figure}
+
+\begin{remark}\label{rem:Pr2}
+In~\cite[Section~3]{Pr2} a finite group of internal symmetries acts by a $2$-action on a groupoid, with matrix
+coefficients, and in~\cite[Section~4]{Pr2} it is stated, with examples deferred to a later publication, that the
+$K$-theory of the bi-equivariant subalgebra can be larger than that of the host algebra. \Cref{prop:free} shows that in any such example
+some nontrivial group element fixes a unit.
+\end{remark}
+
+\subsection{An explicit isomorphism}\label{sec:iso}
+By \cref{lem:free}, since $q$ is a local homeomorphism and $\Xi$ is compact, \phantomsection\label{def:O}there are open sets
+$O_1,\dots,O_n\subset\Xi_N$ such that $q$ maps each $O_i$ homeomorphically onto an open set $q(O_i)$, the sets
+$q(O_i)$ cover $\Xi$, and $O_i\cap\sigma_\pi O_i=\emptyset$ for $\pi\ne1$. Choose $h_i\in C_c(q(O_i))$, $h_i\ge0$,
+with $\sum_ih_i=1$, and for $a\in C_c(\GG)$ define an $n\times n$ matrix of functions on $\GG_N$ by
+\phantomsection\label{def:Phi}
+\begin{equation}\label{eq:Phi}
+ \Phi(a)_{ij}(z,g,w)=h_i(qz)^{1/2}\,a(g)\,h_j(qw)^{1/2}\qquad(z\in O_i,\ w\in O_j),
+\end{equation}
+and $\Phi(a)_{ij}(z,g,w)=0$ otherwise.
+
+\begin{lemma}\label{lem:Phi}
+The map $\Phi$ extends to an isomorphism of $A_1$ onto the full corner $QM_n(A_N)Q$, where $Q=\Phi(1)$.
+\end{lemma}
+
+\begin{proof}
+Preservation of adjoints is read off from \eqref{eq:Phi}. In the product $\sum_j\Phi(a)_{ij}\Phi(a')_{jl}$ a
+nonzero term has its middle unit $w\in O_j$, and there is exactly one such $w$ above a unit in $q(O_j)$; the two
+factors then contain $h_j$ at that unit, and $\sum_jh_j=1$. So $\Phi(a)\Phi(a')=\Phi(aa')$. For $w\in\Xi_N$ define an
+\phantomsection\label{def:Iw}isometry $I_w$ from $\ell^2$ of the arrows of $\GG$ with source $qw$ into the $n$-fold sum of $\ell^2$ of the arrows
+of $\GG_N$ with source $w$ by $(I_w\psi)_i(z,g,w)=h_i(qz)^{1/2}\psi(g)$ for $z\in O_i$ and $0$ otherwise. The
+convolution formula gives $\reg_w(\Phi(a))=I_w\,\reg_{qw}(a)\,I_w^*$, where $\reg$ denotes the regular
+representations. Since $q$ is onto, $\Phi$ is isometric for the reduced norms. Its range lies in $QM_n(C_c(\GG_N))Q$,
+and for $F\in M_n(C_c(\GG_N))$ one has $QFQ=\Phi(a)$ with
+$a(g)=\sum_{j,l}h_j(\rg g)^{1/2}h_l(\so g)^{1/2}F_{jl}(w_j,g,w'_l)$, where $w_j\in O_j$ lies above $\rg g$ and
+$w'_l\in O_l$ above $\so g$. So the range is the corner. It is full because the units $w\in O_j$ with $h_j(qw)>0$
+meet every orbit of $\GG_N$.
+\end{proof}
+
+\begin{lemma}\label{lem:v}
+\phantomsection\label{def:v}Let $\varpi$ also denote $\varpi\otimes1_n$, and set $\mathsf v=(N!)^{1/2}\varpi Q$. Then
+$\mathsf v^*\mathsf v=Q$, and
+\[
+ \Phi_\chi(a)=\mathsf v\,\Phi(a)\,\mathsf v^*=N!\,\varpi\,\Phi(a)\,\varpi
+\]
+is a $*$-homomorphism of $A_1$ into $M_n(\varpi A_N\varpi)$.
+\end{lemma}
+
+\begin{proof}
+For $\pi\ne1$ we have $\Phi(a)_{ij}\,u_\pi\,\Phi(a')_{jl}=0$, because the first factor lives on arrows with source in
+$O_j$ and $u_\pi\Phi(a')_{jl}$ on arrows with range in $\sigma_\pi O_j$. Hence $\Phi(a)\,\varpi\,\Phi(a')=
+\Phi(aa')/N!$. With $a=a'=1$ this gives $\mathsf v^*\mathsf v=N!\,Q\varpi Q=Q$. So $\mathsf v$ is a partial isometry
+with initial projection $Q$ and range projection below $\varpi$, and $\Phi_\chi=\Ad\mathsf v\circ\Phi$.
+\end{proof}
+
+\phantomsection\label{def:Theta}Let $\iota\colon\varpi A_N\varpi\to A_N$ be the inclusion, which induces an isomorphism in $K$-theory.
+Since $\iota\circ\Phi_\chi$ and $\Phi$ induce the same map, $\Theta=(\Phi_\chi)_*=\iota_*^{-1}\Phi_*$ is an
+isomorphism of $K_*(A_1)$ onto $K_*(\varpi A_N\varpi)$, see \cref{fig:maps}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>={Stealth}]
+ \node (A1) at (0,0) {$A_1$};
+ \node (Q) at (4,0) {$QM_n(A_N)Q$};
+ \node (M) at (8.6,0) {$M_n(A_N)$};
+ \node (P) at (4,-2) {$\mathsf v\mathsf v^*M_n(A_N)\mathsf v\mathsf v^*$};
+ \node (C) at (8.6,-2) {$M_n(\varpi A_N\varpi)$};
+ \draw[->] (A1) -- node[above] {$\Phi$} node[below] {$\cong$} (Q);
+ \draw[->] (Q) -- node[above] {full} (M);
+ \draw[->] (Q) -- node[left] {$\Ad\mathsf v$} (P);
+ \draw[->] (P) -- (C);
+ \draw[->] (C) -- node[right] {$\iota$, full} (M);
+ \draw[->] (A1) -- node[below left] {$\Phi_\chi$} (P);
+\end{tikzpicture}
+\caption{The one-particle algebra is a full corner of matrices over $A_N$ through $\Phi$. Conjugating by $\mathsf v$
+moves it into the antisymmetric corner; on $K$-theory this composite is $\Theta$. All arrows between matrix algebras
+other than $\Ad\mathsf v$ are inclusions.}\label{fig:maps}
+\end{figure}
+
+\subsection{The pairings}\label{sec:pairings}
+For $f\in C_c(\Xi_N)$, $f\ge0$, let $H_f$ be the closure of $fA_Nf$, a hereditary subalgebra invariant
+under $\alpha$. These algebras are directed and their union is dense in $A_N$. \phantomsection\label{def:Hf}Let $\AAA_N$ be the union of the smooth
+elements of the $H_f$; it is a dense subalgebra, closed under holomorphic functional calculus in each $H_f$, so it
+computes $K_*(A_N)$. Since $\LL_0$ is uniformly discrete, $T_N$ is bounded on each $H_f$; it is a trace because
+$\PP$ is invariant, and it is $\alpha$-invariant because $c$ vanishes on units. Hence \eqref{eq:Sigma} is a cyclic
+cocycle on $\AAA_N$~\cite{Co}. The unitaries $u_\pi$ are fixed by $\alpha$, because $c$ vanishes on $U_\pi$ by
+\eqref{eq:c}. So for $f$ invariant under $S_N$ the algebras $\varpi H_f\varpi$ compute $K_*(\varpi A_N\varpi)$, and
+the pairing of $\Sigma^N_J$ with $K_k(\varpi A_N\varpi)$ is the restriction of the pairing on $A_N$.
+
+\begin{proof}[Proof of \cref{thm:red}\textup{(b)}]
+\phantomsection\label{def:beta}Let $\beta_tf=e^{itN\cdot b}f$, the action of $\RR^d$ on $A_N$ with cocycle $N\,b(g)$. By \eqref{eq:c},
+$\alpha_t=\Ad(e^{it\cdot S})\circ\beta_t$, where $e^{it\cdot S}$ is a unitary multiplier given by a function on units,
+fixed by $\beta_t$. The generators are related by $\partial_j=\partial^\beta_j+i[S_j,\cdot\,]$, with $S_j$ bounded on
+the support of each $f$.
+
+\emph{First step.} The map $\Phi$ intertwines $\beta_t$ with the one-particle action at time $Nt$, so
+$\partial^\beta_j\Phi(a)=N\,\Phi(\partial_ja)$. Also $T_N(\Phi(a))=T_1(a)$, where $T_N$ includes the matrix trace,
+since over $\xi$ there is one point of $O_i$ when $h_i(\xi)\ne0$ and $\sum_ih_i=1$. So, if $\Sigma^\beta_J$ denotes
+the cocycle \eqref{eq:Sigma} with $\partial^\beta$ in place of $\partial$,
+\begin{equation}\label{eq:step1}
+ \Sigma^\beta_J(\Phi a_0,\dots,\Phi a_k)=N^k\,\Sigma^1_J(a_0,\dots,a_k).
+\end{equation}
+
+\emph{Second step.} \phantomsection\label{def:tpartial}On $M_2(\AAA_N)$, with further matrix indices summed in the trace, consider the
+derivations $\tilde\partial_j=\partial^\beta_j+i[\diag(0,S_j),\cdot\,]$. They generate an action of $\RR^d$, since
+$\beta$ fixes the functions $S_j$ and the $S_j$ commute, and they annihilate the trace. So they define a cyclic
+cocycle $\Sigma'_J$~\cite{Co}, which restricts to $\Sigma^\beta_J$ on the upper left corner and to $\Sigma^N_J$ on the
+lower right one.
+
+\emph{Third step.} \phantomsection\label{def:y}For even $k$, every class in $K_0(A_1)$ is a difference of classes of projections $e$
+over the smooth elements of $A_1$. Put $y=\left(\begin{smallmatrix}0&0\\ \mathsf v\Phi(e)&0\end{smallmatrix}\right)$,
+whose entries lie in matrices over $\AAA_N$. Then $y^*y=\diag(\Phi e,0)$ and $yy^*=\diag(0,\Phi_\chi e)$. The pairing
+of a cyclic cocycle with projections depends only on their equivalence class, so
+$\Sigma^N_J(\Phi_\chi e)=\Sigma^\beta_J(\Phi e)=N^k\,\Sigma^1_J(e)$ by \eqref{eq:step1}. \phantomsection\label{def:W}For odd $k$, let
+$W$ be a unitary over the smooth elements of $A_1$. In the unitization, $U_1=\Phi(W)+1-Q$ represents $\Phi_*[W]$ and
+$U_2=\Phi_\chi(W)+1-\mathsf v\mathsf v^*$ represents $\Theta[W]$. With $y$ as above for $e=1$, the element
+$Z=(1-y^*y-yy^*)+y+y^*$ is a self-adjoint unitary with $Z\,\diag(U_1,1)\,Z=\diag(1,U_2)$. The odd pairing is
+invariant under unitary conjugation, so $\Sigma^N_J(\Theta[W])=\Sigma^\beta_J(\Phi_*[W])=N^k\,\Sigma^1_J([W])$.
+\end{proof}
+
+The factor $N^{|J|}$ comes from the normalisation in~\cite[(3.21)]{Pr}, where the derivations are taken with respect
+to $N$ times the centre of mass. With the cocycle $c/N$ in place of $c$ it disappears.
+
+\section{One particle inside the crossed product of the hull}\label{sec:crossed}
+
+From now on $N=1$, $\mu$ is an invariant probability measure on $\Omega$, and $\PP$ is as in \cref{sec:setting}.
+
+\phantomsection\label{def:B}Let $B=C(\Omega)\rtimes\RR^d$. For $F\in C_c(\Omega\times\RR^d)$ and $\omega\in\Omega$ define the operator
+$\Pi_\omega(F)$ on $L^2(\RR^d)$ by the integral kernel $F(\omega-x,y-x)$. Then $B$ is the completion of
+$C_c(\Omega\times\RR^d)$ in the norm $\sup_\omega\|\Pi_\omega(F)\|$, the group being amenable. \phantomsection\label{def:regular}For
+$f\in C_c(\GG)$ let $\reg_\omega(f)$ be the operator on $\ell^2(\omega)$ with matrix elements $f(\omega-p',p-p')$,
+$p,p'\in\omega$. For $\omega\in\Xi$ this is the regular representation at $\omega$, and for any $\omega$ it is
+unitarily equivalent to the one at $\omega-p_0$, $p_0\in\omega$. So $\|f\|_{A_1}=\sup_\omega\|\reg_\omega(f)\|$.
+
+\phantomsection\label{def:phi}Fix a radial function $\varphi\in C^\infty_c(\RR^d)$, supported in the open ball of radius $r/2$, with
+$\int\varphi^2=1$, and put $\varsigma^2=\int x_1^2\varphi(x)^2\,dx$. \phantomsection\label{def:V}The functions $\varphi(\cdot-p)$,
+$p\in\omega$, have disjoint supports, so $V_\omega\delta_p=\varphi(\cdot-p)$ defines an isometry
+$V_\omega\colon\ell^2(\omega)\to L^2(\RR^d)$, see \cref{fig:bump}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{bump.pdf}
+\caption{The orthonormal functions $\varphi(x-p)$ attached to the points (top), and the functions
+$(x-p)\varphi(x-p)$ (bottom). The latter are orthogonal to all of the former, by symmetry at the point $p$ and by
+disjointness of supports elsewhere.}\label{fig:bump}
+\end{figure}
+
+\begin{proposition}\label{prop:corner}
+\phantomsection\label{def:Psi}For $f\in C_c(\GG)$ let
+\[
+ \Psi(f)(\omega,v)=\sum_{p,p'\in\omega}\varphi(-p)\,f(\omega-p',p-p')\,\varphi(v-p').
+\]
+Then $\Psi$ extends to an isomorphism of $A_1$ onto the corner $e_\varphi Be_\varphi$, where $e_\varphi=\Psi(1)$, and
+this corner is full.
+\end{proposition}
+
+\begin{proof}
+The function $\Psi(f)$ belongs to $C_c(\Omega\times\RR^d)$, and $\Pi_\omega(\Psi f)$ has the kernel
+$\sum_{p,p'}\varphi(x-p)f(\omega-p',p-p')\varphi(y-p')$. That is,
+\begin{equation}\label{eq:PiPsi}
+ \Pi_\omega(\Psi f)=V_\omega\,\reg_\omega(f)\,V_\omega^*.
+\end{equation}
+Since $V_\omega$ is an isometry, $\Psi$ is a $*$-homomorphism and it is isometric. In particular $e_\varphi$ is a
+projection, with $\Pi_\omega(e_\varphi)=V_\omega V_\omega^*$, and $\Psi(A_1)\subset e_\varphi Be_\varphi$. For the
+other inclusion let $F\in C_c(\Omega\times\RR^d)$. A change of variables shows that the matrix element of
+$V_\omega^*\Pi_\omega(F)V_\omega$ at $(p,p')$ is $f_F(\omega-p',p-p')$, where
+\[
+ f_F(\xi,a)=\iint\varphi(u)\,F(\xi-a-u,\,w-u-a)\,\varphi(w)\,du\,dw ,
+\]
+\phantomsection\label{def:fF}and $f_F\in C_c(\GG)$. Hence $e_\varphi Fe_\varphi=\Psi(f_F)$.
+
+\phantomsection\label{def:idb}Fullness. Let $\mathfrak a$ be the closed ideal generated by $e_\varphi$. For $h\in C(\Xi)$ and
+\phantomsection\label{def:Fh}$\eta\in C_c(\RR^d)$ the element with kernel $\sum_{p\in\omega}h(\omega-p)\eta(x-p)\varphi(y-p)$ lies in
+$Be_\varphi$. Multiplying one such element by the adjoint of another shows that $\mathfrak a$ contains the functions
+\[
+ F_{h,\eta_1,\eta_2}(\omega,v)=\sum_{p\in\omega}h(\omega-p)\,\eta_1(-p)\,\eta_2(v-p).
+\]
+\phantomsection\label{def:sl}Take $\ell\in C_c(\RR^d)$, $\ell\ge0$, positive on the closed ball of radius $R$. Then
+$s_\ell(\omega)=\sum_{p\in\omega}\ell(-p)$ is continuous and positive on $\Omega$, and every
+$F\in C_c(\Omega\times\RR^d)$ is $F(\omega,v)=\sum_{p\in\omega}G(\omega-p,-p,v-p)$ with
+\phantomsection\label{def:Gfun}$G(\xi,a,c)=\ell(a)F(\xi-a,c-a)/s_\ell(\xi-a)$, a function in $C_c(\Xi\times\RR^d\times\RR^d)$. By the
+Stone--Weierstrass theorem $G$ is a uniform limit of finite sums of products $h(\xi)\eta_1(a)\eta_2(c)$ with supports
+in a fixed compact set. The corresponding sums of the $F_{h,\eta_1,\eta_2}$ have a bounded number of terms at each
+point, so they converge to $F$ uniformly with supports in a fixed compact set, hence in $B$. So $F\in\mathfrak a$.
+\end{proof}
+
+\phantomsection\label{def:That}On $B$ there are the dual trace of $\mu$ and the derivations of the dual action,
+\[
+ \hat T(F)=\int_\Omega F(\omega,0)\,d\mu(\omega),\qquad \Pi_\omega(\delta_jF)=i\,[X_j,\Pi_\omega(F)],
+\]
+where $X_j$ is multiplication by the $j$th coordinate. \phantomsection\label{def:delta}Up to sign, $\delta_j$ is $1/2\pi$ times the
+generator of the dual action $F\mapsto e^{2\pi i\zeta\cdot v}F$, $\zeta\in\RR^d$. The pairing of the cocycle built from
+$\hat T$ and $\delta_j$, $j\in J$, by the formulas \eqref{eq:Sigma} and \eqref{eq:Lambda}, is written
+$\Ch_{\hat T,J}$.
+
+\begin{proposition}\label{prop:cocycles}
+Suppose $\Dens=1$. Then $\Sigma^1_J=\Ch_{\hat T,J}\circ\Psi_*$ on $K_k(A_1)$.
+\end{proposition}
+
+\begin{proof}
+For $f\in C_c(\GG)$, only $p=p'$ contributes to $\Psi(f)(\omega,0)$ with the second factor $f(\omega-p,0)$, because
+$\varphi(-p)\varphi(-p')=0$ for $p\ne p'$. By \eqref{eq:palm},
+\[
+ \hat T(\Psi f)=\int_\Omega\sum_{p\in\omega}\varphi(-p)^2f(\omega-p,0)\,d\mu=\Dens\int_\Xi f(\xi,0)\,d\PP(\xi)
+ =T_1(f).
+\]
+\phantomsection\label{def:Y}Next, let $\mathsf D_j$ be the operator $\delta_p\mapsto p_j\delta_p$ on $\ell^2(\omega)$, so that
+$\reg_\omega(\partial_jf)=i[\mathsf D_j,\reg_\omega(f)]$, and define $Y_j\colon\ell^2(\omega)\to L^2(\RR^d)$ by
+$Y_j\delta_p=(x_j-p_j)\varphi(\cdot-p)$. Then $X_jV_\omega=V_\omega\mathsf D_j+Y_j$. Since $\varphi$ is radial,
+\begin{equation}\label{eq:Y}
+ V_\omega^*Y_j=0,\qquad Y_j^*Y_{j'}=\delta_{jj'}\,\varsigma^2 .
+\end{equation}
+With $V=V_\omega$ and $a=\reg_\omega(f)$ this gives
+\begin{equation}\label{eq:split}
+ i\,[X_j,VaV^*]=V\,\reg_\omega(\partial_jf)\,V^*+i\,Y_jaV^*-i\,VaY_j^* .
+\end{equation}
+Let $E=VV^*$. The first term on the right maps the range of $E$ to itself, the second maps the range of $E$ to its
+complement, and the third maps the complement into the range of $E$. Now expand
+\[
+ Va_0V^*\,\delta_{\lambda_1}(Va_1V^*)\cdots\delta_{\lambda_k}(Va_kV^*)
+\]
+using \eqref{eq:split}. Reading the product from left to right, we start in the range of $E$. A factor which leaves the range of $E$ through
+$-iVa_sY^*_{\lambda_s}$ must be followed by $iY_{\lambda_{s+1}}a_{s+1}V^*$, and by \eqref{eq:Y} the two give
+$V a_s\,Y^*_{\lambda_s}Y_{\lambda_{s+1}}a_{s+1}V^*=0$, since $\lambda_s\ne\lambda_{s+1}$. A term which ends outside
+the range of $E$ has vanishing trace, because $\hat T(EZ(1-E))=\hat T((1-E)EZ)=0$. So only the first term of
+\eqref{eq:split} survives in every factor:
+\[
+ \hat T\bigl(\Psi f_0\,\delta_{\lambda_1}\Psi f_1\cdots\delta_{\lambda_k}\Psi f_k\bigr)
+ =T_1\bigl(f_0\,\partial_{\lambda_1}f_1\cdots\partial_{\lambda_k}f_k\bigr).
+\]
+Both sides are continuous for the smooth topology of $A_1$, as $\hat T(e_\varphi)=1$ and the three terms of
+\eqref{eq:split} are bounded by norms of $f$ and $\partial_jf$. So the identity holds for smooth elements
+$f_0,\dots,f_k$ of $A_1$, and $\Psi$ maps these to smooth elements of $B$. For a projection this is the claim. For a
+unitary $W$, the class $\Psi_*[W]$ is represented by $\Psi(W)+1-e_\varphi$, and
+$(\Psi(W)+1-e_\varphi)-1=\Psi(W-1)$.
+\end{proof}
+
+\section{Duality and the Ruelle--Sullivan current}\label{sec:duality}
+
+\subsection{Moving derivations across crossed products}
+\phantomsection\label{def:A}Let $A$ be a $C^*$-algebra with an action of $\RR^d$ and $T$ a densely defined lower semicontinuous
+faithful invariant trace. For $J'\subset\{1,\dots,d\}$ let $\Ch_{T,J'}$ be the pairing of the cocycle built from $T$
+and from the generators of the action in the directions of $J'$, divided by $2\pi$, with the constants
+\eqref{eq:Lambda}. This is the Chern character of~\cite[Definition~3.4.2]{SBS}.
+
+\begin{proposition}[{\cite[Theorem~5.2]{Ke}}, after {\cite[Theorems~4.5.2 and~4.5.3]{SBS}}]\label{prop:duality}
+Let $k=|J|$ and $m=d-k$. \phantomsection\label{def:kappa}The composite of the Connes--Thom isomorphisms is an isomorphism
+$\kappa\colon K_m(A)\to K_k(A\rtimes\RR^d)$ with
+\[
+ \Ch_{\hat T,J}(\kappa y)=\pm\,\Ch_{T,J^c}(y),\qquad y\in K_m(A),
+\]
+where $\hat T$ is the dual trace and on the left the derivations are those of the dual action.
+\end{proposition}
+
+\begin{proof}
+Write $A\rtimes\RR^d$ as an iterated crossed product by $\RR$, taking the directions of $J^c$ first and then those of
+$J$. At each step the trace is replaced by its dual, which is again faithful and invariant, and the actions not yet
+used extend. While a direction $j\in J^c$ is crossed, its derivation is removed:
+\cite[Theorem~4.5.3]{SBS} equates the pairing with the derivations of all remaining directions of $J^c$, including
+$j$, with the pairing on the crossed product by the direction $j$ with the other ones only. Here and below the classes
+on the two sides correspond under the Connes--Thom isomorphism, up to sign, by the relation between it and the
+connecting maps used there~\cite[Proposition~4.2.4]{SBS}. While a direction $j\in J$ is crossed, a dual
+derivation is added, by~\cite[Theorem~4.5.2]{SBS}. After $m$ steps of the first kind and $k$ of the second only the
+dual derivations of $J$ remain. Finally $K_{m+d}=K_k$ because $m+d=2d-k$.
+\end{proof}
+
+\Cref{fig:duality} shows the steps for $d=3$ and $J=\{1\}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>={Stealth},every node/.style={font=\small},box/.style={draw,align=center,inner sep=4pt}]
+ \node[box] (a) at (0,0) {$C(\Omega)$\\ $\nabla_2,\nabla_3$\\ $K_0$};
+ \node[box] (b) at (3.4,0) {$C(\Omega)\rtimes\RR_{2}$\\ $\nabla_3$\\ $K_1$};
+ \node[box] (c) at (7.1,0) {$C(\Omega)\rtimes\RR^2_{23}$\\ no derivation\\ $K_0$};
+ \node[box] (e) at (11,0) {$B$\\ $\delta_1$\\ $K_1$};
+ \draw[->] (a) -- node[above] {cross $2$} (b);
+ \draw[->] (b) -- node[above] {cross $3$} (c);
+ \draw[->] (c) -- node[above] {cross $1$} (e);
+\end{tikzpicture}
+\caption{Duality for $d=3$ and $J=\{1\}$. Each box gives the algebra, the derivations in its cocycle and the parity
+of its classes. Crossing a differentiated direction removes its derivation; crossing the direction of $J$ creates
+one. The pairing is unchanged up to sign.}\label{fig:duality}
+\end{figure}
+
+\subsection{Leafwise forms}
+\phantomsection\label{def:leaf}Let $C^\infty(\Omega)$ be the functions which are smooth along the orbits, with all derivatives
+continuous on $\Omega$, and $\nabla_jf(\omega)=\frac{d}{dt}f(\omega-t\eps_j)|_{t=0}$. A leafwise $m$-form is a form
+$\sum_{|I|=m}f_I\,dx_I$ with $f_I\in C^\infty(\Omega)$, the leafwise differential is
+$\dpar=\sum_jdx_j\wedge\nabla_j$, and $H^m_\parallel(\Omega)$ is the resulting cohomology~\cite{KP}. For a projection
+$e$ or a unitary $u$ in matrices over $C^\infty(\Omega)$ the Chern--Weil forms are
+\begin{equation}\label{eq:CW}
+ \ch_{2p}(e)=\frac1{p!}\Bigl(\frac{i}{2\pi}\Bigr)^{p}\tr\bigl(e\,(\dpar e)^{2p}\bigr),\qquad
+ \ch_{2p+1}(u)=\frac{p!}{(2p+1)!}\Bigl(\frac{i}{2\pi}\Bigr)^{p+1}\tr\bigl((u^*\dpar u)^{2p+1}\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:CW}
+Let $|J'|=m$ and let $y\in K_m(C(\Omega))$ be given by $e$ or $u$ as above. Then
+\[
+ \Ch_{\mu,J'}(y)=\pm\int_\Omega\ch_m(\cdot)(\eps_{J'})\,d\mu,
+\]
+\phantomsection\label{def:epsJ}where $\ch_m(\cdot)$ is the form \eqref{eq:CW} and $\eps_{J'}=(\eps_{j_1},\dots,\eps_{j_m})$ for
+$J'=\{j_1<\dots<j_m\}$.
+\end{lemma}
+
+\begin{proof}
+For matrix-valued forms,
+$\sum_\lambda\sgn(\lambda)\,\nabla_{\lambda_1}a_1\cdots\nabla_{\lambda_m}a_m$ is the value of
+$\dpar a_1\wedge\dots\wedge\dpar a_m$ on $\eps_{J'}$. For $m=2p$ the constant in front of
+$\int\tr(e(\dpar e)^{2p})(\eps_{J'})\,d\mu$ is therefore
+$\Lambda_{2p}(2\pi)^{-2p}=(i/2\pi)^p/p!$, as in \eqref{eq:CW}. For $m=2p+1$ the integrand is
+$\tr\bigl((u^*-1)\,\dpar u\,\dpar u^*\cdots\dpar u\bigr)$. As $\dpar u^*=-u^*(\dpar u)u^*$, this equals
+$(-1)^p\bigl[\tr\bigl((u^*\dpar u)^{2p+1}\bigr)-\tr\bigl(\dpar u\,(u^*\dpar u)^{2p}\bigr)\bigr]$. The second trace is
+$\dpar\tr\bigl(u\,(u^*\dpar u)^{2p}\bigr)$, since $(u^*\dpar u)^{2p}$ is closed, and integrals of exact leafwise forms
+against an invariant measure vanish. Finally
+$|\Lambda_{2p+1}|(2\pi)^{-2p-1}=\bigl((2p+1)!!\,2^{2p+1}\pi^{p+1}\bigr)^{-1}$, and this equals
+$p!/\bigl((2p+1)!\,(2\pi)^{p+1}\bigr)$ because $(2p+1)!=(2p+1)!!\,2^p\,p!$.
+\end{proof}
+
+\subsection{The Ruelle--Sullivan current}
+\phantomsection\label{def:theta}Kellendonk and Putnam~\cite[Theorem~6]{KP} construct a ring homomorphism
+$\theta\colon\cH^*(\Omega;\RR)\to H^*_\parallel(\Omega)$. A class is given by a \v{C}ech cocycle on a finite open
+cover, and $\theta$ converts it into a leafwise form by the usual zigzag between the \v{C}ech differential and
+$\dpar$, using a partition of unity subordinate to the cover and smooth along the orbits. \phantomsection\label{def:RS}Since $\mu$ is
+invariant, $\eta\mapsto\int_\Omega\eta(\eps_{J^c})\,d\mu$ vanishes on $\dpar$-exact forms. For
+$a\in\cH^m(\Omega;\ZZ)$ or $\cH^m(\Omega;\RR)$, $m=d-|J|$, we set
+\[
+ \RS_J(a)=\int_\Omega\theta(a)(\eps_{J^c})\,d\mu .
+\]
+These are the components of the Ruelle--Sullivan map of~\cite[Definition~7]{KP}. \Cref{fig:winding} shows the case
+$m=1$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{winding.pdf}
+\caption{Codegree one in the plane, $J=\{2\}$. A map $\Omega\to S^1$, read along the orbit $x\mapsto\omega-x$, is a
+phase whose level lines are drawn. The value of $\RS_J$ on the pulled back generator of $H^1(S^1)$ is, up to sign, the
+mean number of level lines crossed per unit length in the direction $\eps_1$.}\label{fig:winding}
+\end{figure}
+
+\begin{lemma}\label{lem:pullback}
+\phantomsection\label{def:pullback}Let $Y$ be a compact manifold, $f\colon\Omega\to Y$ continuous and smooth along the orbits with continuous
+derivatives, and $\eta$ a closed $m$-form on $Y$ with class $[\eta]\in H^m(Y;\RR)$. Then
+$\theta(f^*[\eta])=\pm[f^*\eta]$ in $H^m_\parallel(\Omega)$, with a sign depending only on $m$ and the conventions for
+$\theta$.
+\end{lemma}
+
+\begin{proof}
+Choose a finite good cover $\mathcal V$ of $Y$, with all intersections empty or contractible, and a smooth partition
+of unity $(\rho_V)$ subordinate to it. Then $(\rho_V\circ f)$ is a partition of unity of $\Omega$, smooth along the
+orbits, subordinate to the cover $f^{-1}\mathcal V$, and $f^*$ commutes with $\dpar$, with the \v{C}ech differential
+and with the homotopy operator built from the partition of unity. Hence if $c$ is a \v{C}ech cocycle on $\mathcal V$
+representing $[\eta]$, the form which the zigzag on $f^{-1}\mathcal V$ attaches to $f^*c$ is the pull back of the form
+which the zigzag on $\mathcal V$ attaches to $c$. By the \v{C}ech--de Rham theorem the latter is $\pm\eta+d\zeta$ for a
+form $\zeta$ on $Y$. So the former is $\pm f^*\eta+\dpar(f^*\zeta)$.
+\end{proof}
+
+\begin{proposition}\label{prop:formula}
+Let $\Dens=1$. Then for every $J$, with $k=|J|$ and $m=d-k$,
+\[
+ \Ran\Sigma^1_J=\RS_J\bigl(\ch_mK_m(C(\Omega))\bigr),
+\]
+where $\ch_m\colon K_m(C(\Omega))\to\cH^m(\Omega;\QQ)$ is the part of degree $m$ of the Chern character.
+\end{proposition}
+
+\begin{proof}
+The measure $\mu$ need not have full support. \phantomsection\label{def:supp}Let $X$ be its support, a closed
+invariant subset of $\Omega$, so that the trace $\int d\mu$ is faithful and invariant on $C(X)$, and let
+$\mathrm{res}$ denote the restriction, both from $C(\Omega)$ to $C(X)$ and from $B$ to $C(X)\rtimes\RR^d$. The
+Connes--Thom isomorphisms need no trace, and their composite $\kappa\colon K_m(C(\Omega))\to K_k(B)$ is defined. They
+commute with equivariant homomorphisms~\cite{CoT}, so $\mathrm{res}_*\kappa=\kappa_X\,\mathrm{res}_*$, where
+$\kappa_X$ is the isomorphism of \cref{prop:duality} for $C(X)$. The dual trace on $B$ is $\hat T=\hat T_X\circ\mathrm{res}$,
+with $\hat T_X$ the dual trace on $C(X)\rtimes\RR^d$, and $\mathrm{res}$ intertwines the dual derivations. Hence
+$\Ch_{\hat T,J}(z)=\Ch_{\hat T_X,J}(\mathrm{res}_*z)$ for $z\in K_k(B)$.
+
+By \cref{prop:corner}, $\Psi_*$ is an isomorphism of $K_k(A_1)$ onto $K_k(B)$. Take $x\in K_k(A_1)$ and put
+$y=\kappa^{-1}\Psi_*x$. By \cref{prop:cocycles}, the identity just proved and \cref{prop:duality} applied to $C(X)$,
+\[
+ \Sigma^1_J(x)=\Ch_{\hat T,J}(\Psi_*x)=\Ch_{\hat T_X,J}\bigl(\kappa_X(y|_X)\bigr)=\pm\Ch_{\mu,J^c}(y|_X)
+ =\pm\Ch_{\mu,J^c}(y),
+\]
+the last pairing being given on $C(\Omega)$ by the same formula, which sees only the values on $X$. As $x$ runs over
+$K_k(A_1)$, $y$ runs over all of $K_m(C(\Omega))$, so the restriction from $\Omega$ to $X$ need not be surjective in
+$K$-theory, and the values form a group.
+
+Let $y$ be given by a projection in $M_n(C(\Omega))$ or a unitary in $M_n(C(\Omega))$. Convolving along the orbits
+with a smooth approximate unit on $\RR^d$ and then taking the spectral projection or the unitary part, we may assume
+that the entries lie in $C^\infty(\Omega)$. So $y$ is given by a map $f\colon\Omega\to Y$ as in \cref{lem:pullback},
+where $Y$ is a Grassmannian of $\CC^n$ (a disjoint union of them) or the unitary group $U(n)$, and $y=f^*y_0$ for the
+tautological class $y_0$ of $Y$. The form \eqref{eq:CW} of $y$ is the pull back of that of $y_0$, whose class is
+$\ch_m(y_0)$. By \cref{lem:pullback} and naturality of the Chern character the class of the form of $y$ in
+$H^m_\parallel(\Omega)$ is $\pm\theta(\ch_m y)$. Now use \cref{lem:CW}.
+\end{proof}
+
+\section{Integer cohomology}\label{sec:integral}
+
+\begin{proof}[Proof of \cref{thm:range}]
+By \cref{thm:red} it suffices to treat $N=1$, and part~(a) is \cref{prop:formula}. It remains to compare
+$\ch_mK_m(C(\Omega))$ with the image of $\cH^m(\Omega;\ZZ)$ for $m\le3$; only the image in real cohomology matters,
+as $\RS_J$ is defined there. For $\dim\le3$ the facts used below are recalled in~\cite[Section~9]{ADRS}.
+
+\emph{$m=0$.} The space $\Omega$ is connected, being the closure of an orbit, so $\cH^0(\Omega;\ZZ)=\ZZ$, and
+$\ch_0$ is the rank, which takes all integer values.
+
+\emph{$m=1$.} The class $\ch_1(u)$ of a unitary $u$ is, up to sign, the pull back by $\det u$ of the generator of
+$H^1(S^1;\ZZ)$. Every class in $\cH^1(\Omega;\ZZ)$ is represented by a map $\Omega\to S^1=U(1)$. So
+$\ch_1K_1=\cH^1(\Omega;\ZZ)$.
+
+\emph{$m=2$.} For a vector bundle $E$ the part of degree two of $\ch(E)$ is $c_1(E)\in\cH^2(\Omega;\ZZ)$. Conversely
+a class $a\in\cH^2(\Omega;\ZZ)$ is represented by a map into $\CC P^\infty$, which by compactness lands in some
+$\CC P^n$, and the corresponding line bundle has $c_1=a$. So $\ch_2K_0=\cH^2(\Omega;\ZZ)$.
+
+\emph{$m=3$.} \phantomsection\label{def:x3}Recall that $H^*(U(n);\ZZ)$ is an exterior algebra on classes $x_1,x_3,\dots,x_{2n-1}$,
+where $x_{2i-1}$ is the suspension of the $i$th Chern class. The part of degree three of the Chern character of the
+tautological class of $U(n)$ is the suspension of $(c_1^2-2c_2)/2$. Suspension kills products, so this part equals
+$\mp x_3$. Hence $\ch_3(u)=\mp u^*x_3$ is integral, for every $d$, and the inclusion in~(c) follows.
+
+\phantomsection\label{def:Z}For equality let $\LL_0$ have finite local complexity and $d\le5$. The hull of $\LL_0$ is homeomorphic to that
+of its Voronoi tiling with each tile marked by the point of $\LL_0$ which it contains, and by finite local complexity
+there are only finitely many marked tiles up to translation. The tiles are polytopes meeting face to face, so by
+Sadun~\cite{Sa} the hull is an inverse limit of compact branched manifolds $Z_l$ of dimension $d$, which are cell
+complexes. Thus $a\in\cH^3(\Omega;\ZZ)$ is the pull back of a class $b\in H^3(Z_l;\ZZ)$ for some $l$.
+The map $SU\to K(\ZZ,3)$ representing $x_3$ is $5$-connected, as $\pi_1(SU)=\pi_2(SU)=0$, $\pi_3(SU)=\ZZ$,
+$\pi_4(SU)=0$ and the homotopy groups of the target above degree three vanish. So for $\dim Z_l\le5$ there is $g\colon Z_l\to SU(n)$, $n$ large, with $g^*x_3=b$. Composing $g$
+with the projection $\Omega\to Z_l$ gives a unitary $u$ with $\ch_3(u)=\mp a$.
+\end{proof}
+
+\section{Examples and remarks}\label{sec:examples}
+
+\subsection{Lattices and other densities}
+\begin{corollary}\label{cor:lattice}
+\phantomsection\label{def:M}Let $\LL_0=M\ZZ^d$ with $\det M=\pm1$. Then for every $J$
+\[
+ \Ran\Sigma^N_J=N^{k}\sum_{|I|=k}\det(M_{JI})\,\ZZ,
+\]
+where $M_{JI}$ is the block of $M$ with rows $J$ and columns $I\subset\{1,\dots,d\}$.
+\end{corollary}
+
+\begin{proof}
+The hull is the torus $\RR^d/M\ZZ^d$ with its Haar measure, and on a torus the Chern character maps $K^*$ onto the
+integer cohomology in each degree. So $\Ran\Sigma^N_J=N^k\RS_J(H^m(\Omega;\ZZ))$ for every $m=d-k$ by
+\cref{thm:range}(a). The group $H^m(\Omega;\ZZ)$ has the basis $ds_{i_1}\wedge\dots\wedge ds_{i_m}$,
+$i_1<\dots<i_m$, where $s=M^{-1}x$. So $\RS_J$ takes on it the values $\det\bigl((M^{-1})_{I'J^c}\bigr)$,
+$|I'|=m$. By Jacobi's theorem on complementary minors these are, up to sign, $\det(M_{JI})/\det M$ with
+$I=\{1,\dots,d\}\setminus I'$.
+\end{proof}
+
+For $M=1$ this is $N^k\ZZ$, in agreement with~\cite[Theorem~5.7.1]{PSB} at zero magnetic field.
+
+\begin{remark}\label{rem:density}
+The trace \eqref{eq:T} is normalised by $\PP(\Xi)=1$, while $\RS_J$ is defined with $\mu(\Omega)=1$. In general the
+proof of \cref{prop:cocycles} gives $\hat T\circ\Psi=\Dens\cdot T_1$, and the statements of \cref{thm:range} hold with
+$\Ran\Sigma^N_J$ replaced by $\Dens\cdot\Ran\Sigma^N_J$.
+\end{remark}
+
+\subsection{The Fibonacci chain}
+\begin{example}\label{ex:fib}
+\phantomsection\label{def:tau}Let $d=1$ and let $\LL_0$ be the Fibonacci point set, with two spacings in the ratio of the golden mean
+$\tau=(1+\sqrt5)/2$, ordered by the substitution $a\mapsto ab$, $b\mapsto a$ and scaled to density one. The
+frequencies per unit length of the two kinds of intervals are then $1/\tau$ and $1/\tau^2$, and
+$\RS_\emptyset(\cH^1(\Omega;\ZZ))=\ZZ+\tau^{-1}\ZZ$, the frequency module. So \cref{thm:range} gives
+$\Ran\Sigma^N_\emptyset=\ZZ+\tau^{-1}\ZZ$ and $\Ran\Sigma^N_{\{1\}}=N\ZZ$. The first is the gap labelling of the chain,
+here for every number of fermions. \Cref{fig:fib} shows it for one particle.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\textwidth]{fibonacci.pdf}
+\caption{Integrated density of states of the nearest neighbour operator on a finite piece of the Fibonacci chain with
+$2584$ sites, with hopping $1$ across the intervals of type $a$ and $2$ across those of type $b$. The heights of the
+eight widest plateaux agree with the elements of $\ZZ+\tau^{-1}\ZZ$ written beside them.}\label{fig:fib}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Codegree four and more.} Which subgroup of $\RR$ is $\RS_J(\ch_mK_m(C(\Omega)))$ for $m\ge4$? The proof of
+\cref{thm:range} stops here because the part of degree $m$ of the Chern character is no longer an integer class: it has
+denominators, and they need not disappear under $\RS_J$. For $J=\emptyset$ this is the question of gap labelling in
+dimension at least four, see~\cite{LRT}.
+\item \emph{Codegree three in high dimension.} Is $\Ran\Sigma^1_J=\RS_J(\cH^3(\Omega;\ZZ))$ when $d\ge6$? The inclusion
+holds, but the map $SU\to K(\ZZ,3)$ is only $5$-connected, so a class of degree three on a complex of dimension six or
+more need not come from a unitary.
+\item \emph{Infinite local complexity.} Does equality in codegree three hold for a Delone set which does not have finite
+local complexity, say for $d\le5$? The proof writes $\Omega$ as an inverse limit of complexes of dimension $d$, and
+that uses finite local complexity. Without it the hull can have infinite dimension, and then a class in
+$\cH^3(\Omega;\ZZ)$ need not be $g^*x_3$ for a map $g$ from $\Omega$ to a unitary group.
+\item \emph{Magnetic fields.} With a constant magnetic field $C(\Omega)\rtimes\RR^d$ becomes a twisted crossed
+product, and for lattices the ranges then involve Pfaffians of the field~\cite[Theorem~5.7.1]{PSB}. For Delone sets,
+which combinations of the components of the Ruelle--Sullivan map and the field occur? The duality of
+\cref{sec:duality} is stated for actions without a twist, and for $N>1$ one also needs a unitary lift of the $2$-action
+to apply \cref{prop:free}.
+\item \emph{Beyond the $C^*$-algebra.} In a mobility gap the Fermi projection lies only in a Sobolev completion of
+$A_1$ and defines no class in $K_0(A_1)$, so neither $\Theta$ nor \cref{thm:range} applies to it. For one particle and
+$|J|=d$ such projections still have integer pairings~\cite[Theorems~6.7 and~6.8]{BP}. Do such projections
+for $N$ fermions have pairings in $N^{|J|}\RS_J(\cH^m(\Omega;\ZZ))$, and is there an index theorem for the
+$N$-particle representation which shows it~\cite[Section~5]{Pr}?
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+\sloppy Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe
+research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel
+Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through its education credits program (credit
+530550103).
+
+\par\fussy
+The AI agents named in the declaration below worked with the Brain framework~\cite{BrainFramework} and with Math
+Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and
+methods. It is described in~\cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the
+funding statement above.
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+AI agents produced the mathematics and the text of this paper under the direction of the author. Claude Sonnet 5.6
+(Anthropic) derived the reduction to one particle (\cref{thm:red}) in one agent session; a second Claude agent checked
+those proofs, a third wrote them up and a fourth compared the text with the cited sources, including those of Mesland
+and Prodan. A further Claude agent assembled the argument for the ranges (\cref{thm:range}). A separate Claude agent
+checked that argument and contributed \cref{lem:pullback} and the attribution of the duality, and another searched for
+earlier statements of the results. A Claude Sonnet 5.6 agent wrote the present text, drew the figures with a script
+which it ran, and wrote out the passage to measures without full support in the proof of \cref{prop:formula} from an
+outline given in that check. It read in the source texts the statements used here of Kellendonk~\cite{Ke}, of
+Schulz-Baldes and Stoiber~\cite{SBS}, of Kellendonk and Putnam~\cite{KP}, of Prodan and Schulz-Baldes~\cite{PSB}, of
+Prodan~\cite{Pr} and of Akkermans and coauthors~\cite{ADRS}. A further Claude Sonnet 5.6 agent read the whole paper
+against its sources, and another revised the text after that reading, opening the statements cited from Bourne and
+Prodan~\cite{BP}, the note~\cite{Co80} in its English translation, the passages of~\cite{LRT} and~\cite{ADRS} on the
+integrality assumption, the theorem of Sadun~\cite{Sa} and Section~4 of~\cite{Pr2}. The theorems of Connes on cyclic
+cocycles and the Thom isomorphism and the theorem of Brown, Green and Rieffel are quoted in their standard form. The algebras, derivations and cocycles are those of Mesland and
+Prodan~\cite{MP,Pr}. No proof assistant was used. The author takes full responsibility for the mathematical claims, the
+citations and any remaining errors.
+
+\section*{Code and data}
+The figures were drawn with TikZ and with a short Python script using NumPy, SciPy and Matplotlib. No data were used. The script is distributed with the
+source of this paper at \url{https://github.com/yspennstate/delone-fermion-pairing-ranges}, in the directory
+\texttt{figs}.
+The method of Math Brain is described, with worked examples, at
+\url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
+
+\begin{thebibliography}{ADRS}
+\bibitem[ADRS]{ADRS} E.~Akkermans, Y.~Don, J.~Rosenberg and C.~L.~Schochet, \emph{Relating diffraction and spectral
+data of aperiodic tilings: towards a Bloch theorem}, J. Geom. Phys. \textbf{165} (2021), 104217.
+\href{https://arxiv.org/abs/2007.15961}{arXiv:2007.15961}.
+\bibitem[BBG]{BBG} J.~Bellissard, R.~Benedetti and J.-M.~Gambaudo, \emph{Spaces of tilings, finite telescopic
+approximations and gap-labeling}, Comm. Math. Phys. \textbf{261} (2006), 1--41.
+\href{https://arxiv.org/abs/math/0109062}{arXiv:math/0109062}.
+\bibitem[BOO]{BOO} M.-T.~Benameur and H.~Oyono-Oyono, \emph{Gap-labelling for quasi-crystals (proving a conjecture by
+J.~Bellissard)}, in: Operator Algebras and Mathematical Physics (Constan\c{t}a, 2001), Theta, Bucharest, 2003.
+\href{https://arxiv.org/abs/math/0112113}{arXiv:math/0112113}.
+\bibitem[BF]{BrainFramework} \emph{Brain framework}, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[BGR]{BGR} L.~G.~Brown, P.~Green and M.~A.~Rieffel, \emph{Stable isomorphism and strong Morita equivalence of
+$C^*$-algebras}, Pacific J. Math. \textbf{71} (1977), 349--363.
+\bibitem[BP]{BP} C.~Bourne and E.~Prodan, \emph{Non-commutative Chern numbers for generic aperiodic discrete systems},
+J. Phys. A \textbf{51} (2018), 235202. \href{https://arxiv.org/abs/1712.04136v3}{arXiv:1712.04136v3}.
+\bibitem[Co80]{Co80} A.~Connes, \emph{$C^*$-alg\`ebres et g\'eom\'etrie diff\'erentielle}, C. R. Acad. Sci. Paris
+S\'er. A--B \textbf{290} (1980), 599--604. English translation:
+\href{https://arxiv.org/abs/hep-th/0101093}{arXiv:hep-th/0101093}.
+\bibitem[Co]{Co} A.~Connes, \emph{Non-commutative differential geometry}, Inst. Hautes \'Etudes Sci. Publ. Math.
+\textbf{62} (1985), 41--144.
+\bibitem[KaPu]{KaPu} J.~Kaminker and I.~Putnam, \emph{A proof of the gap labeling conjecture}, Michigan Math. J.
+\textbf{51} (2003), 537--546. \href{https://arxiv.org/abs/math/0205102}{arXiv:math/0205102}.
+\bibitem[CoT]{CoT} A.~Connes, \emph{An analogue of the Thom isomorphism for crossed products of a $C^*$-algebra by an
+action of $\mathbb{R}$}, Adv. Math. \textbf{39} (1981), 31--55.
+\bibitem[Ke]{Ke} J.~Kellendonk, \emph{Bragg spectrum, $K$-theory and gap labelling of aperiodic solids},
+\href{https://arxiv.org/abs/2107.00737v2}{arXiv:2107.00737v2}.
+\bibitem[KP]{KP} J.~Kellendonk and I.~F.~Putnam, \emph{The Ruelle--Sullivan map for actions of $\mathbb{R}^n$}, Math.
+Ann. \textbf{334} (2006), 693--711.
+\bibitem[LRT]{LRT} J.~Liu, J.~Rosenberg and R.~Trevi\~no, \emph{New results on tilings via cup products and Chern
+characters on tiling spaces}, \href{https://arxiv.org/abs/2409.18789v3}{arXiv:2409.18789v3}.
+\bibitem[MB]{MathBrainRepo} \emph{Math research brain: the method, with worked examples}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[MBP]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24150837}.
+\bibitem[MP]{MP} B.~Mesland and E.~Prodan, \emph{A groupoid approach to interacting fermions},
+\href{https://arxiv.org/abs/2107.10681v3}{arXiv:2107.10681v3}.
+\bibitem[Pr]{Pr} E.~Prodan, \emph{Cyclic cocycles and quantized pairings in materials science},
+\href{https://arxiv.org/abs/2212.13553}{arXiv:2212.13553}.
+\bibitem[Pr2]{Pr2} E.~Prodan, \emph{Formalizing local gauge freedom via bi-equivariant groupoid algebras},
+\href{https://arxiv.org/abs/2611.23475v1}{arXiv:2611.23475v1}.
+\bibitem[PSB]{PSB} E.~Prodan and H.~Schulz-Baldes, \emph{Bulk and boundary invariants for complex topological
+insulators: from $K$-theory to physics}, Springer, 2016.
+\href{https://arxiv.org/abs/1510.08744}{arXiv:1510.08744}.
+\bibitem[Sa]{Sa} L.~Sadun, \emph{Tiling spaces are inverse limits}, J. Math. Phys. \textbf{44} (2003), 5410--5414.
+\href{https://arxiv.org/abs/math/0210179}{arXiv:math/0210179}.
+\bibitem[SBS]{SBS} H.~Schulz-Baldes and T.~Stoiber, \emph{Harmonic analysis in operator algebras and its
+applications to index theory and topological solid state systems},
+\href{https://arxiv.org/abs/2206.07781}{arXiv:2206.07781}.
+\end{thebibliography}
+
+\section*{Table of notation}\label{sec:notation}
+\footnotesize
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.455\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}}
+\toprule Symbol or term & Meaning & Section & Defined\\ \midrule\endfirsthead
+\toprule Symbol or term & Meaning & Section & Defined\\ \midrule\endhead
+\bottomrule\endfoot
+\multicolumn{4}{l}{\itshape Point sets and measures}\\*
+$d$; $\eps_1,\dots,\eps_d$ & dimension; standard basis of $\RR^d$ & \cref{sec:setting} & \hyperref[def:std]{p.~\pageref*{def:std}}\\\addlinespace[3pt]
+$J$, $J^c$ & set of directions of a cocycle, and its complement & \cref{sec:setting} & \hyperref[def:std]{p.~\pageref*{def:std}}\\\addlinespace[3pt]
+$k=|J|$, $m=d-|J|$ & degree and codegree of $\Sigma^N_J$ & \cref{sec:intro} & \hyperref[def:km]{p.~\pageref*{def:km}}\\\addlinespace[3pt]
+$\LL_0$; $r$, $R$ & Delone set; its separation and covering radii & \cref{sec:setting} & \hyperref[def:delone]{p.~\pageref*{def:delone}}\\\addlinespace[3pt]
+$\Omega$, $\Xi$, $\omega$, $\xi$ & hull, transversal, their elements & \cref{sec:setting} & \hyperref[def:hull]{p.~\pageref*{def:hull}}\\\addlinespace[3pt]
+finite local complexity & only finitely many local patterns of each size & \cref{sec:setting} & \hyperref[def:flc]{p.~\pageref*{def:flc}}\\\addlinespace[3pt]
+$\mu$ & translation invariant probability measure on $\Omega$ & \cref{sec:setting} & \hyperref[def:measure]{p.~\pageref*{def:measure}}\\\addlinespace[3pt]
+$\nu$, $\PP$, $\Dens$ & transverse measure, its normalisation, and its mass (points per unit volume) & \cref{sec:setting} & \hyperref[def:measure]{p.~\pageref*{def:measure}}\\\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape Groupoids and cocycles}\\*
+$N$, $S_N$, $\pi$ & number of particles, symmetric group, a permutation & \cref{sec:intro} & \hyperref[def:setup]{p.~\pageref*{def:setup}}\\\addlinespace[3pt]
+$\GG=\GG_1$; $\so$, $\rg$ & one-particle groupoid; source and range maps & \cref{sec:setting} & \hyperref[def:G]{p.~\pageref*{def:G}}\\\addlinespace[3pt]
+$b(g)$ & displacement of the arrow $g$ & \cref{sec:setting} & \hyperref[def:b]{p.~\pageref*{def:b}}\\\addlinespace[3pt]
+$A_1$, $C_c$ & $C^*_r(\GG)$; continuous functions with compact support & \cref{sec:setting} & \hyperref[def:b]{p.~\pageref*{def:b}}\\\addlinespace[3pt]
+$\Xi_N$, $q$, $(\xi,x)$ & $N$-body unit space, its projection to $\Xi$, a unit & \cref{sec:setting} & \hyperref[def:XiN]{p.~\pageref*{def:XiN}}\\\addlinespace[3pt]
+$\GG_N$, $A_N$; blow-up & $N$-body groupoid and its reduced $C^*$-algebra & \cref{sec:setting} & \hyperref[def:XiN]{p.~\pageref*{def:XiN}}\\\addlinespace[3pt]
+$\sigma_\pi$ & action of $S_N$ on units & \cref{sec:setting} & \hyperref[def:sigmapi]{p.~\pageref*{def:sigmapi}}\\\addlinespace[3pt]
+$U_\pi$ & bisection implementing $\pi$; the $2$-action & \cref{sec:setting} & \hyperref[def:U]{p.~\pageref*{def:U}}\\\addlinespace[3pt]
+$\chi$, $C^*_{r,S_N}(\GG_N)$; bi-equivariant & character of $S_N$; closure of the bi-equivariant functions & \cref{sec:setting} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\\addlinespace[3pt]
+$\alpha_t$, $c$, $S(w)$ & action on $A_N$, its cocycle, the sum of the points of $w$ & \cref{sec:setting} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}}\\\addlinespace[3pt]
+$\partial_j$ & derivation sending $f$ to $ic_jf$ & \cref{sec:setting} & \hyperref[def:partial]{p.~\pageref*{def:partial}}\\\addlinespace[3pt]
+$T_N$ & trace on $A_N$ & \cref{sec:setting} & \hyperref[def:T]{p.~\pageref*{def:T}}\\\addlinespace[3pt]
+$\Sigma^N_J$, $\lambda$, $\sgn$ & cyclic cocycle; an ordering of $J$ and its sign & \cref{sec:setting} & \hyperref[def:Sigma]{p.~\pageref*{def:Sigma}}\\\addlinespace[3pt]
+$\Lambda_k$ & normalising constant of a cocycle of degree $k$ & \cref{sec:setting} & \hyperref[def:Lambda]{p.~\pageref*{def:Lambda}}\\\addlinespace[3pt]
+$K_k$, $K_m$, $\Ran$ & $K$-group of the parity of the index; range of a pairing & \cref{sec:setting} & \hyperref[def:pairing]{p.~\pageref*{def:pairing}}\\\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape Reduction to one particle}\\*
+$\HH$, $X$, $\Gamma$, $D$ & groupoid, its unit space, finite group, coefficient algebra & \cref{sec:free} & \hyperref[def:general]{p.~\pageref*{def:general}}\\\addlinespace[3pt]
+$\varrho_\gamma$, $\sigma_\gamma$, $C^*_{r,\Gamma}(\HH,D)$; $2$-action & representation in $D$, action on $X$, bi-equivariant subalgebra & \cref{sec:free} & \hyperref[def:general]{p.~\pageref*{def:general}}\\\addlinespace[3pt]
+$u_\gamma$, $\varpi$ & unitaries of the $2$-action; the averaging projection & \cref{sec:free} & \hyperref[def:u]{p.~\pageref*{def:u}}\\\addlinespace[3pt]
+$O_i$, $h_i$ & local sections of $q$; partition of unity on $\Xi$ & \cref{sec:iso} & \hyperref[def:O]{p.~\pageref*{def:O}}\\\addlinespace[3pt]
+$\Phi$, $Q$ & embedding of $A_1$ in matrices over $A_N$; $Q=\Phi(1)$ & \cref{sec:iso} & \hyperref[def:Phi]{p.~\pageref*{def:Phi}}\\\addlinespace[3pt]
+$\mathsf v$, $\Phi_\chi$ & partial isometry and the antisymmetrised embedding & \cref{sec:iso} & \hyperref[def:v]{p.~\pageref*{def:v}}\\\addlinespace[3pt]
+$\iota$, $\Theta$ & inclusion of the corner; the isomorphism on $K$-theory & \cref{sec:iso} & \hyperref[def:Theta]{p.~\pageref*{def:Theta}}\\\addlinespace[3pt]
+$H_f$, $\AAA_N$ & hereditary subalgebras; smooth dense subalgebra of $A_N$ & \cref{sec:pairings} & \hyperref[def:Hf]{p.~\pageref*{def:Hf}}\\\addlinespace[3pt]
+$\beta_t$, $\partial^\beta_j$, $\Sigma^\beta_J$ & action with cocycle $N\,b$, its derivations and cocycle & \cref{sec:pairings} & \hyperref[def:beta]{p.~\pageref*{def:beta}}\\\addlinespace[3pt]
+$\tilde\partial_j$, $\Sigma'_J$ & derivations on $M_2(\AAA_N)$ and their cocycle & \cref{sec:pairings} & \hyperref[def:tpartial]{p.~\pageref*{def:tpartial}}\\\addlinespace[3pt]
+$e$, $y$ & projection; the partial isometry comparing its two images & \cref{sec:pairings} & \hyperref[def:y]{p.~\pageref*{def:y}}\\\addlinespace[3pt]
+$W$, $U_1$, $U_2$ & unitary over $A_1$ and its two images & \cref{sec:pairings} & \hyperref[def:W]{p.~\pageref*{def:W}}\\\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape Crossed product of the hull}\\*
+$B$, $\Pi_\omega$ & $C(\Omega)\rtimes\RR^d$ and its representations on $L^2(\RR^d)$ & \cref{sec:crossed} & \hyperref[def:B]{p.~\pageref*{def:B}}\\\addlinespace[3pt]
+$\reg_\omega$ & representation of $A_1$ on $\ell^2(\omega)$ & \cref{sec:crossed} & \hyperref[def:regular]{p.~\pageref*{def:regular}}\\\addlinespace[3pt]
+$\varphi$, $\varsigma^2$ & radial bump function and its second moment & \cref{sec:crossed} & \hyperref[def:phi]{p.~\pageref*{def:phi}}\\\addlinespace[3pt]
+$V_\omega$ & isometry sending $\delta_p$ to $\varphi(\cdot-p)$ & \cref{sec:crossed} & \hyperref[def:V]{p.~\pageref*{def:V}}\\\addlinespace[3pt]
+$\Psi$, $e_\varphi$ & embedding of $A_1$ in $B$; $e_\varphi=\Psi(1)$ & \cref{sec:crossed} & \hyperref[def:Psi]{p.~\pageref*{def:Psi}}\\\addlinespace[3pt]
+$\hat T$, $\delta_j$, $X_j$ & dual trace, dual derivations, coordinate multiplication & \cref{sec:crossed} & \hyperref[def:That]{p.~\pageref*{def:That}}\\\addlinespace[3pt]
+$\Ch_{\hat T,J}$ & pairing on $B$ with the dual derivations of $J$ & \cref{sec:crossed} & \hyperref[def:delta]{p.~\pageref*{def:delta}}\\\addlinespace[3pt]
+$\mathsf D_j$, $Y_j$, $E$ & position on $\ell^2(\omega)$, its defect in $L^2(\RR^d)$, $E=VV^*$ & \cref{sec:crossed} & \hyperref[def:Y]{p.~\pageref*{def:Y}}\\\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape Duality and integrality}\\*
+$A$, $T$, $\Ch_{T,J'}$ & algebra with $\RR^d$-action, its trace, pairing with derivations in $J'$ & \cref{sec:duality} & \hyperref[def:A]{p.~\pageref*{def:A}}\\\addlinespace[3pt]
+$\kappa$ & composite Connes--Thom isomorphism & \cref{sec:duality} & \hyperref[def:kappa]{p.~\pageref*{def:kappa}}\\\addlinespace[3pt]
+$C^\infty(\Omega)$, $\nabla_j$, $\dpar$, $H^m_\parallel$ & leafwise smooth functions, derivatives, differential, cohomology & \cref{sec:duality} & \hyperref[def:leaf]{p.~\pageref*{def:leaf}}\\\addlinespace[3pt]
+$\ch_{2p}(e)$, $\ch_{2p+1}(u)$, $\ch_m$ & Chern--Weil forms and Chern character in degree $m$ & \cref{sec:duality} & \hyperref[def:leaf]{p.~\pageref*{def:leaf}}\\\addlinespace[3pt]
+$\eps_{J'}$ & the basis vectors with indices in $J'$ & \cref{sec:duality} & \hyperref[def:epsJ]{p.~\pageref*{def:epsJ}}\\\addlinespace[3pt]
+$\theta$ & map from \v{C}ech to leafwise cohomology & \cref{sec:duality} & \hyperref[def:theta]{p.~\pageref*{def:theta}}\\\addlinespace[3pt]
+$\cH^m$, $\RS_J$ & \v{C}ech cohomology; Ruelle--Sullivan component on the directions in $J^c$ & \cref{sec:duality} & \hyperref[def:RS]{p.~\pageref*{def:RS}}\\\addlinespace[3pt]
+$Y$, $f$, $\eta$, $\rho_V$ & manifold, map from the hull, closed form, partition of unity & \cref{sec:duality} & \hyperref[def:pullback]{p.~\pageref*{def:pullback}}\\\addlinespace[3pt]
+$\mathrm{res}$, $X$, $\kappa_X$ & restriction to the support $X$ of $\mu$, and duality there & \cref{sec:duality} & \hyperref[def:supp]{p.~\pageref*{def:supp}}\\\addlinespace[3pt]
+$x_{2i-1}$, $c_i$ & generators of $H^*(U(n);\ZZ)$; Chern classes & \cref{sec:integral} & \hyperref[def:x3]{p.~\pageref*{def:x3}}\\\addlinespace[3pt]
+$Z_l$, $SU$ & branched manifolds with inverse limit $\Omega$; the stable special unitary group & \cref{sec:integral} & \hyperref[def:Z]{p.~\pageref*{def:Z}}\\\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape Auxiliary symbols in proofs}\\*
+$\mathfrak a$ (first use) & closed linear span of $C\varpi C$ & \cref{sec:free} & \hyperref[def:ida]{p.~\pageref*{def:ida}}\\\addlinespace[3pt]
+$I_w$ & isometry between the two regular representations & \cref{sec:iso} & \hyperref[def:Iw]{p.~\pageref*{def:Iw}}\\\addlinespace[3pt]
+$f_F$ & function on $\GG$ with $e_\varphi Fe_\varphi=\Psi(f_F)$ & \cref{sec:crossed} & \hyperref[def:fF]{p.~\pageref*{def:fF}}\\\addlinespace[3pt]
+$\mathfrak a$ (second use) & closed ideal generated by $e_\varphi$ & \cref{sec:crossed} & \hyperref[def:idb]{p.~\pageref*{def:idb}}\\\addlinespace[3pt]
+$F_{h,\eta_1,\eta_2}$ & kernels built from $h$, $\eta_1$, $\eta_2$ & \cref{sec:crossed} & \hyperref[def:Fh]{p.~\pageref*{def:Fh}}\\\addlinespace[3pt]
+$\ell$, $s_\ell$ & cut-off function and its sum over the points of $\omega$ & \cref{sec:crossed} & \hyperref[def:sl]{p.~\pageref*{def:sl}}\\\addlinespace[3pt]
+$G(\xi,a,c)$ & function on $\Xi\times\RR^d\times\RR^d$ built from $F$ & \cref{sec:crossed} & \hyperref[def:Gfun]{p.~\pageref*{def:Gfun}}\\\addlinespace[3pt]
+\multicolumn{4}{l}{\itshape Examples}\\*
+$M$, $M_{JI}$ & lattice matrix and its block with rows $J$, columns $I$ & \cref{sec:examples} & \hyperref[def:M]{p.~\pageref*{def:M}}\\\addlinespace[3pt]
+$\tau$ & golden mean & \cref{sec:examples} & \hyperref[def:tau]{p.~\pageref*{def:tau}}\\
+\end{longtable}
+
+\end{document}

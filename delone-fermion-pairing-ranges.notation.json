@@ -1,0 +1,846 @@
+{
+  "labels": {
+    "def:A": [
+      "5.1",
+      "11",
+      "section*.50"
+    ],
+    "def:B": [
+      "4",
+      "9",
+      "section*.37"
+    ],
+    "def:Fh": [
+      "4",
+      "10",
+      "section*.44"
+    ],
+    "def:G": [
+      "2.2",
+      "4",
+      "section*.12"
+    ],
+    "def:Gfun": [
+      "4",
+      "10",
+      "section*.46"
+    ],
+    "def:Hf": [
+      "3.3",
+      "8",
+      "section*.32"
+    ],
+    "def:Iw": [
+      "3.2",
+      "7",
+      "section*.29"
+    ],
+    "def:Lambda": [
+      "2.3",
+      "5",
+      "section*.22"
+    ],
+    "def:M": [
+      "7.1",
+      "14",
+      "section*.60"
+    ],
+    "def:O": [
+      "3.2",
+      "7",
+      "section*.27"
+    ],
+    "def:Phi": [
+      "3.2",
+      "7",
+      "section*.28"
+    ],
+    "def:Psi": [
+      "4.1",
+      "9",
+      "section*.41"
+    ],
+    "def:RS": [
+      "5.3",
+      "12",
+      "section*.55"
+    ],
+    "def:Sigma": [
+      "2.3",
+      "5",
+      "section*.21"
+    ],
+    "def:T": [
+      "2.3",
+      "5",
+      "section*.20"
+    ],
+    "def:That": [
+      "4",
+      "10",
+      "section*.47"
+    ],
+    "def:Theta": [
+      "3.2",
+      "8",
+      "section*.31"
+    ],
+    "def:U": [
+      "2.2",
+      "5",
+      "section*.16"
+    ],
+    "def:V": [
+      "4",
+      "9",
+      "section*.40"
+    ],
+    "def:W": [
+      "3.3",
+      "8",
+      "section*.36"
+    ],
+    "def:XiN": [
+      "2.2",
+      "4",
+      "section*.14"
+    ],
+    "def:Y": [
+      "4",
+      "10",
+      "section*.49"
+    ],
+    "def:Z": [
+      "6",
+      "14",
+      "section*.59"
+    ],
+    "def:alpha": [
+      "2.3",
+      "5",
+      "section*.18"
+    ],
+    "def:b": [
+      "2.2",
+      "4",
+      "section*.13"
+    ],
+    "def:beta": [
+      "3.3",
+      "8",
+      "section*.33"
+    ],
+    "def:chi": [
+      "2.2",
+      "5",
+      "section*.17"
+    ],
+    "def:delone": [
+      "2.1",
+      "3",
+      "section*.7"
+    ],
+    "def:delta": [
+      "4",
+      "10",
+      "section*.48"
+    ],
+    "def:epsJ": [
+      "5.2",
+      "12",
+      "section*.53"
+    ],
+    "def:fF": [
+      "4",
+      "10",
+      "section*.42"
+    ],
+    "def:flc": [
+      "2.1",
+      "4",
+      "section*.10"
+    ],
+    "def:general": [
+      "3.1",
+      "6",
+      "section*.24"
+    ],
+    "def:hull": [
+      "2.1",
+      "3",
+      "section*.9"
+    ],
+    "def:ida": [
+      "3.1",
+      "6",
+      "section*.26"
+    ],
+    "def:idb": [
+      "4",
+      "10",
+      "section*.43"
+    ],
+    "def:kappa": [
+      "5.1",
+      "11",
+      "section*.51"
+    ],
+    "def:km": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:leaf": [
+      "5.2",
+      "11",
+      "section*.52"
+    ],
+    "def:measure": [
+      "2.1",
+      "4",
+      "section*.11"
+    ],
+    "def:pairing": [
+      "2.3",
+      "5",
+      "section*.23"
+    ],
+    "def:partial": [
+      "2.3",
+      "5",
+      "section*.19"
+    ],
+    "def:phi": [
+      "4",
+      "9",
+      "section*.39"
+    ],
+    "def:pullback": [
+      "5.3",
+      "12",
+      "section*.56"
+    ],
+    "def:regular": [
+      "4",
+      "9",
+      "section*.38"
+    ],
+    "def:setup": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:sigmapi": [
+      "2.2",
+      "4",
+      "section*.15"
+    ],
+    "def:sl": [
+      "4",
+      "10",
+      "section*.45"
+    ],
+    "def:std": [
+      "2.1",
+      "3",
+      "section*.8"
+    ],
+    "def:supp": [
+      "5.3",
+      "13",
+      "section*.57"
+    ],
+    "def:tau": [
+      "7.3",
+      "14",
+      "section*.61"
+    ],
+    "def:theta": [
+      "5.3",
+      "12",
+      "section*.54"
+    ],
+    "def:tpartial": [
+      "3.3",
+      "8",
+      "section*.34"
+    ],
+    "def:u": [
+      "3.1",
+      "6",
+      "section*.25"
+    ],
+    "def:v": [
+      "3.6",
+      "7",
+      "section*.30"
+    ],
+    "def:x3": [
+      "6",
+      "14",
+      "section*.58"
+    ],
+    "def:y": [
+      "3.3",
+      "8",
+      "section*.35"
+    ],
+    "sec:crossed": [
+      "4",
+      "9",
+      "section.4"
+    ],
+    "sec:duality": [
+      "5",
+      "11",
+      "section.5"
+    ],
+    "sec:examples": [
+      "7",
+      "14",
+      "section.7"
+    ],
+    "sec:free": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "sec:integral": [
+      "6",
+      "13",
+      "section.6"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:iso": [
+      "3.2",
+      "7",
+      "subsection.3.2"
+    ],
+    "sec:pairings": [
+      "3.3",
+      "8",
+      "subsection.3.3"
+    ],
+    "sec:setting": [
+      "2",
+      "3",
+      "section.2"
+    ]
+  },
+  "pdf": "b1e90d11e9b8c0d5db2e2c448bf4bc0e673bf1b531963cfc900b13adcff7c3a3",
+  "review": {
+    "items": {
+      "64:F@sec:crossed": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "64:\\beta@sec:pairings": {
+        "reason": "the action of this row, introduced at this place",
+        "row": 32
+      },
+      "64:\\partial@sec:setting": {
+        "reason": "the derivation listed in this row, introduced at this place",
+        "row": 19
+      },
+      "70:A_2": {
+        "reason": "arrow of the N-body groupoid or its algebra at a special N, as in this row",
+        "row": 14
+      },
+      "70:H": {
+        "reason": "the leafwise cohomology of this row",
+        "row": 46
+      },
+      "70:H^1": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:H^m": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:I": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:I'": {
+        "reason": "inverse of the lattice matrix of this row, or an index set for its blocks",
+        "row": 62
+      },
+      "70:J'": {
+        "reason": "pairing and index set of this row, with the trace given by the measure",
+        "row": 44
+      },
+      "70:K": {
+        "reason": "K-groups covered by the K_k, K_m entry of this row",
+        "row": 23
+      },
+      "70:K_0": {
+        "reason": "K-groups covered by the K_k, K_m entry of this row",
+        "row": 23
+      },
+      "70:K_1": {
+        "reason": "K-groups covered by the K_k, K_m entry of this row",
+        "row": 23
+      },
+      "70:L^2": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:M^{-1}": {
+        "reason": "inverse of the lattice matrix of this row, or an index set for its blocks",
+        "row": 62
+      },
+      "70:M_n": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:N^k": {
+        "reason": "power or permutation built from the particle number and group of this row",
+        "row": 9
+      },
+      "70:N^{|J|}": {
+        "reason": "power or permutation built from the particle number and group of this row",
+        "row": 9
+      },
+      "70:O": {
+        "reason": "member of the family of local sections or partition functions of this row",
+        "row": 27
+      },
+      "70:O_j": {
+        "reason": "member of the family of local sections or partition functions of this row",
+        "row": 27
+      },
+      "70:P^\\infty": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:P^n": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:S^1": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:S_j": {
+        "reason": "action, generator or its exponential built from the cocycle of this row",
+        "row": 18
+      },
+      "70:T_1": {
+        "reason": "the trace of this row in the one-particle case",
+        "row": 20
+      },
+      "70:U_\\gamma": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:V": {
+        "reason": "the isometry of this row with the subscript dropped",
+        "row": 39
+      },
+      "70:Z": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\Ad": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\CC": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\CC^2": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\CC^n": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\Ch_{\\hatT_X,J}": {
+        "reason": "the pairing of this row for the measure restricted to its support",
+        "row": 42
+      },
+      "70:\\Ch_{\\mu,J^c}": {
+        "reason": "pairing and index set of this row, with the trace given by the measure",
+        "row": 44
+      },
+      "70:\\QQ": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\RR": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\RR^2_{23}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\RR^d": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\RR_2": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\Sigma": {
+        "reason": "the cyclic cocycle of this row, at N=1 or in a generic form",
+        "row": 21
+      },
+      "70:\\Sigma^1_J": {
+        "reason": "the cyclic cocycle of this row, at N=1 or in a generic form",
+        "row": 21
+      },
+      "70:\\ZZ": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\ZZ^2": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\ZZ^d": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\alpha": {
+        "reason": "action, generator or its exponential built from the cocycle of this row",
+        "row": 18
+      },
+      "70:\\cH^1": {
+        "reason": "Cech cohomology group of this row in one fixed degree",
+        "row": 50
+      },
+      "70:\\cH^2": {
+        "reason": "Cech cohomology group of this row in one fixed degree",
+        "row": 50
+      },
+      "70:\\cH^3": {
+        "reason": "Cech cohomology group of this row in one fixed degree",
+        "row": 50
+      },
+      "70:\\ch_1": {
+        "reason": "Chern character of this row in one fixed degree",
+        "row": 47
+      },
+      "70:\\ch_3": {
+        "reason": "Chern character of this row in one fixed degree",
+        "row": 47
+      },
+      "70:\\delta_p": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\delta_{\\lambda_1}": {
+        "reason": "dual derivation or dual trace of this row, also on the support of the measure",
+        "row": 41
+      },
+      "70:\\delta_{\\lambda_k}": {
+        "reason": "dual derivation or dual trace of this row, also on the support of the measure",
+        "row": 41
+      },
+      "70:\\diag": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\eps_{J^c}": {
+        "reason": "basis vectors of this row for the complementary index set",
+        "row": 48
+      },
+      "70:\\eta_1": {
+        "reason": "the two functions from which the kernels of this row are built",
+        "row": 59
+      },
+      "70:\\eta_2": {
+        "reason": "the two functions from which the kernels of this row are built",
+        "row": 59
+      },
+      "70:\\gamma": {
+        "reason": "arrow of the N-body groupoid or its algebra at a special N, as in this row",
+        "row": 14
+      },
+      "70:\\gamma^{-1}": {
+        "reason": "elements of the finite group of this row or their inverses",
+        "row": 24
+      },
+      "70:\\gamma_1": {
+        "reason": "elements of the finite group of this row or their inverses",
+        "row": 24
+      },
+      "70:\\gamma_2": {
+        "reason": "elements of the finite group of this row or their inverses",
+        "row": 24
+      },
+      "70:\\hatT_X": {
+        "reason": "dual derivation or dual trace of this row, also on the support of the measure",
+        "row": 41
+      },
+      "70:\\lambda_s": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\lambda_{s+1}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\mathbbR": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\mathbbR^n": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\mathcalV": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\mathrm{id}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\pi^{-1}": {
+        "reason": "power or permutation built from the particle number and group of this row",
+        "row": 9
+      },
+      "70:\\pi_1": {
+        "reason": "power or permutation built from the particle number and group of this row",
+        "row": 9
+      },
+      "70:\\pi_2": {
+        "reason": "power or permutation built from the particle number and group of this row",
+        "row": 9
+      },
+      "70:\\psi": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\tau^{-1}": {
+        "reason": "inverse of the golden mean of this row",
+        "row": 63
+      },
+      "70:\\tr": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:\\zeta": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a'": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_0": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_1": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_2": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_k": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_m": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_s": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:a_{s+1}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:c_1": {
+        "reason": "Chern class listed with the c_i of this row",
+        "row": 53
+      },
+      "70:e^{it\\cdotS}": {
+        "reason": "action, generator or its exponential built from the cocycle of this row",
+        "row": 18
+      },
+      "70:f^{-1}": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:f_0": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:f_1": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:f_I": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:f_k": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:h": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:h_j": {
+        "reason": "member of the family of local sections or partition functions of this row",
+        "row": 27
+      },
+      "70:i": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:i_1": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:i_m": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:j": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:j_1": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:j_m": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:l": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:n": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:p": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:p'": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:p_0": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:p_j": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:t": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:target-row-23@def:pairing": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 23
+      },
+      "70:target-row-28@def:Phi": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 28
+      },
+      "70:target-row-32@def:beta": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 32
+      },
+      "70:target-row-43@def:Y": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 43
+      },
+      "70:target-row-47@def:leaf": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 47
+      },
+      "70:target-row-51@def:pullback": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 51
+      },
+      "70:target-row-53@def:x3": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 53
+      },
+      "70:target-row-5@def:hull": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 5
+      },
+      "70:target-row-8@def:measure": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 8
+      },
+      "70:target-row-9@def:setup": {
+        "reason": "the symbol belongs to the objects defined at the passage this row links to",
+        "row": 9
+      },
+      "70:u_\\pi": {
+        "reason": "the unitaries of this row indexed by a permutation",
+        "row": 26
+      },
+      "70:v": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:w'_l": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:w_j": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:x_1": {
+        "reason": "component of a tuple or the two-particle case of the space in this row",
+        "row": 13
+      },
+      "70:x_2": {
+        "reason": "component of a tuple or the two-particle case of the space in this row",
+        "row": 13
+      },
+      "70:x_3": {
+        "reason": "component of a tuple or the two-particle case of the space in this row",
+        "row": 13
+      },
+      "70:x_i": {
+        "reason": "component of a tuple or the two-particle case of the space in this row",
+        "row": 13
+      },
+      "70:x_j": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:y_0": {
+        "reason": "standard symbol, or a variable bound and explained in the statement that uses it",
+        "row": 0
+      },
+      "70:z": {
+        "reason": "arrow of the N-body groupoid or its algebra at a special N, as in this row",
+        "row": 14
+      }
+    },
+    "source": "c2ea9d40b447129e38c2b12df4a127554002b63c1bca84dd080a45c91356149b"
+  },
+  "source": "c2ea9d40b447129e38c2b12df4a127554002b63c1bca84dd080a45c91356149b",
+  "version": "1.0"
+}
